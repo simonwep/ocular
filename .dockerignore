@@ -4,7 +4,11 @@ dist
 .github
 .gitignore
 .eslint.config.mjs
-.data
+.idea
+.husky
+**/.data
+scripts
+docs
 test
 test-results
 *.md

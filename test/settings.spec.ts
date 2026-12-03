@@ -136,6 +136,7 @@ test('Switch number separators and round correctly', async ({ page }) => {
   await page.getByTestId('navigation-settings').click();
   await page.getByTestId('switch-number-separators').check();
   await page.getByTestId('close-dialog').click();
+  await expect(page.getByTestId('close-dialog')).toBeHidden();
   await expect(page.getByTestId('group-0-budget-0-0')).toHaveValue('1.234,56');
 
   await page.getByTestId('group-0-budget-0-0').focus();
@@ -147,6 +148,7 @@ test('Switch number separators and round correctly', async ({ page }) => {
   await page.getByTestId('change-locale').click();
   await page.getByTestId('change-locale-de').click();
   await page.getByTestId('close-dialog').click();
+  await expect(page.getByTestId('close-dialog')).toBeHidden();
   await expect(page.getByTestId('group-0-budget-0-0')).toHaveValue('1.24');
 
   await page.getByTestId('group-0-budget-0-0').focus();

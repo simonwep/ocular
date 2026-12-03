@@ -1,4 +1,4 @@
-FROM --platform=$BUILDPLATFORM golang:1.26-alpine AS genesis
+FROM --platform=$BUILDPLATFORM golang:1.27-alpine AS genesis
 
 ARG TARGETOS
 ARG TARGETARCH
@@ -18,7 +18,7 @@ RUN GOOS=$TARGETOS GOARCH=$TARGETARCH go -C genesis build \
   -ldflags "-X github.com/simonwep/genesis/core.Version=${OCULAR_BUILD_VERSION} -X github.com/simonwep/genesis/core.Commit=${OCULAR_BUILD_SHA} -X github.com/simonwep/genesis/core.BuildDate=${OCULAR_BUILD_DATE}" \
   -o genesis
 
-FROM --platform=$BUILDPLATFORM node:24-alpine AS frontend
+FROM --platform=$BUILDPLATFORM node:26-alpine AS frontend
 
 ARG OCULAR_BUILD_VERSION
 ARG OCULAR_BUILD_SHA
@@ -37,6 +37,7 @@ WORKDIR /app
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml /app/
 
+RUN npm install -g corepack
 RUN corepack enable
 RUN pnpm install --frozen-lockfile
 

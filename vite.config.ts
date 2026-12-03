@@ -3,7 +3,6 @@ import { minifyJsonPlugin } from './plugins/vite-plugin-minify-json/minifyJsonPl
 import vue from '@vitejs/plugin-vue';
 import { optimizeCssModules } from 'vite-plugin-optimize-css-modules';
 import { VitePWA } from 'vite-plugin-pwa';
-import tsconfigPaths from 'vite-tsconfig-paths';
 import { defineConfig } from 'vitest/config';
 import type { ProxyOptions } from 'vite';
 
@@ -28,18 +27,15 @@ export default defineConfig({
     }
   },
   resolve: {
+    tsconfigPaths: true,
     alias: {
       '@styles': '/src/styles'
     }
-  },
-  build: {
-    target: 'ES2025'
   },
   worker: {
     format: 'es'
   },
   plugins: [
-    tsconfigPaths({ loose: true }),
     optimizeCssModules(),
     minifyJsonPlugin(),
     minifyHtmlPlugin(),
