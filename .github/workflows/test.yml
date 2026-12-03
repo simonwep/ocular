@@ -11,27 +11,59 @@ env:
   HUSKY: 0
 
 jobs:
-  test:
-    name: Run tests
+  check_ocular:
+    name: Run eslint and unit tests
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
 
       - name: Setup repository
-        uses: ./.github/workflows/actions/setup-repository
+        uses: $/.github/workflows/actions/setup-repository
+        with:
+          setup-go: false
 
       - name: Setup ESLint cache
-        uses: actions/cache@v6
+        uses: actions/cache@v6.1.0
         with:
           path: ./.eslintcache
           key: ${{ runner.os }}-eslint-${{ hashFiles('**/pnpm-lock.yaml', '**/eslint.config.mjs') }}
 
-      - name: Run eslint
-        run: pnpm lint
+      - parallel:
+        - name: Run eslint
+          run: pnpm lint
 
-      - name: Run unit tests
-        run: pnpm test:unit
+        - name: Run unit tests
+          run: pnpm test:unit
+
+  check_backend:
+    name: Run backend build and tests
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Setup repository
+        uses: $/.github/workflows/actions/setup-repository
+        with:
+          setup-node: false
+
+      - parallel:
+        - name: Build genesis
+          run: go -C genesis build -v ./...
+
+        - name: Test genesis
+          run: go -C genesis test -v ./...
+
+  run_e2e_tests:
+    name: Run end-to-end tests
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Setup repository
+        uses: $/.github/workflows/actions/setup-repository
 
       - name: Build testing app
         run: pnpm build
@@ -39,31 +71,17 @@ jobs:
           OCULAR_GENESIS_HOST: /api
           OCULAR_HYBRID_MODE: true
 
-      - name: Build genesis
-        run: go -C genesis build -v ./...
-
-      - name: Test genesis
-        run: go -C genesis test -v ./...
-        
       - name: Prepare .env
         run: cp genesis/.env.example genesis/.env
 
-      - name: Start genesis and ocular
-        run: |
-          pnpm dev:backend >genesis.log 2>&1 &
-          pnpm vite preview >ocular.log 2>&1 &
+      - name: Start backend
+        run: pnpm dev:backend >genesis.log 2>&1 &
 
-      - name: Wait for genesis to be healthy
-        uses: ./.github/workflows/actions/wait-for-health-check
+      - name: Wait for backend to be healthy
+        uses: $/.github/workflows/actions/wait-for-health-check
         with:
           host: localhost:8080
           endpoint: health
-
-      - name: Wait for ocular to be healthy
-        uses: ./.github/workflows/actions/wait-for-health-check
-        with:
-          host: localhost:3000
-          endpoint: dashboard
 
       - name: Install playwright browsers
         run: pnpm exec playwright install --with-deps firefox
@@ -72,7 +90,7 @@ jobs:
         run: pnpm test:e2e
 
       - name: Upload test results
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         if: ${{ failure() }}
         with:
           name: test-results
@@ -80,7 +98,7 @@ jobs:
           retention-days: 7
 
       - name: Upload service logs
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         if: ${{ failure() }}
         with:
           name: service-logs

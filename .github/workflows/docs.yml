@@ -21,10 +21,10 @@ jobs:
       pages: write
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
 
       - name: Setup repository
-        uses: ./.github/workflows/actions/setup-repository
+        uses: $/.github/workflows/actions/setup-repository
 
       - name: Set outputs
         id: vars
@@ -47,10 +47,10 @@ jobs:
           mv dist/* pages/demo
 
       - name: Upload pages artifact
-        uses: actions/upload-pages-artifact@v5
+        uses: actions/upload-pages-artifact@v5.0.0
         with:
           name: github-pages
           path: pages
 
       - name: Deploy to GitHub Pages
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@v5.0.1

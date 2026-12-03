@@ -20,7 +20,7 @@
         {{
           t('navigation.info.meta', {
             version: OCULAR_BUILD_VERSION,
-            date: new Date(OCULAR_BUILD_DATE).toDateString(),
+            date: buildDate,
             sha: OCULAR_BUILD_SHA
           })
         }}
@@ -45,6 +45,7 @@ defineProps<{
 }>();
 
 const { t } = useI18n();
+const buildDate = new Date(OCULAR_BUILD_DATE).toDateString();
 </script>
 
 <style lang="scss" module>

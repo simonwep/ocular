@@ -1,35 +1,41 @@
 name: 'Setup Repository'
-description: 'Set up the repository with pnpm and Node.js'
+description: 'Set up Node.js and Go dependencies'
 inputs:
-  pnpm-version:
-    description: 'Version of pnpm to use'
-    default: '11.25.0'
-  node-version:
-    description: 'Version of Node.js to use'
-    default: '24.12.0'
+  setup-node:
+    description: 'Set up pnpm, Node.js, and JavaScript dependencies'
+    required: false
+    default: 'true'
+  setup-go:
+    description: 'Set up Go and download Go dependencies'
+    required: false
+    default: 'true'
 runs:
   using: 'composite'
   steps:
     - name: Setup pnpm
-      uses: pnpm/action-setup@v6
-      with:
-        version: ${{ inputs.pnpm-version }}
+      if: ${{ inputs.setup-node == 'true' }}
+      uses: pnpm/action-setup@v6.1.1
 
     - name: Set up Node.js
-      uses: actions/setup-node@v7
+      if: ${{ inputs.setup-node == 'true' }}
+      uses: actions/setup-node@v7.1.0
       with:
-        node-version: ${{ inputs.node-version }}
+        node-version: '26.14.0'
         cache: 'pnpm'
 
     - name: Install dependencies
+      if: ${{ inputs.setup-node == 'true' }}
       shell: bash
       run: pnpm install --frozen-lockfile
 
     - name: Set up Go
-      uses: actions/setup-go@v7
+      if: ${{ inputs.setup-go == 'true' }}
+      uses: actions/setup-go@v7.1.0
       with:
         go-version-file: genesis/go.mod
+        cache-dependency-path: genesis/go.sum
 
     - name: Install dependencies
+      if: ${{ inputs.setup-go == 'true' }}
       shell: bash
       run: go -C genesis mod download
