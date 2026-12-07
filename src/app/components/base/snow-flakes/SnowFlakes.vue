@@ -46,6 +46,23 @@ const sprite = computed(() => {
 
 const snowflakeCount = computed(() => Math.floor((canvasSize.width.value * canvasSize.height.value) / 80 ** 2));
 
+const updateCanvasSize = () => {
+  worker.value?.postMessage({
+    type: 'resize',
+    size: {
+      width: canvasSize.width.value,
+      height: canvasSize.height.value
+    }
+  });
+};
+
+const updateFlakesCount = () => {
+  worker.value?.postMessage({
+    type: 'update',
+    config: { snowflakesCount: snowflakeCount.value }
+  });
+};
+
 watch([sprite, canvas], ([spr, cvs]) => {
   if (!cvs || !spr) return;
 
@@ -66,29 +83,13 @@ watch([sprite, canvas], ([spr, cvs]) => {
     },
     [offscreenCanvas]
   );
+
+  updateCanvasSize();
 });
 
-watchDebounced(
-  [worker, canvasSize.width, canvasSize.height],
-  ([wk, width, height]) => {
-    wk?.postMessage({
-      type: 'resize',
-      size: { width, height }
-    });
-  },
-  { debounce: 100 }
-);
+watchDebounced([worker, canvasSize.width, canvasSize.height], updateCanvasSize, { debounce: 100 });
 
-watchDebounced(
-  [worker, snowflakeCount],
-  ([wk, count]) => {
-    wk?.postMessage({
-      type: 'update',
-      config: { snowflakesCount: count }
-    });
-  },
-  { debounce: 100 }
-);
+watchDebounced([worker, snowflakeCount], updateFlakesCount, { debounce: 100 });
 
 onUnmounted(() => worker.value?.terminate());
 </script>
