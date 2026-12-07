@@ -36,6 +36,9 @@ const options = computed((): EChartsOption => ({
     itemStyle: { opacity: 0 },
     bottom: 0
   },
+  emphasis: {
+    disabled: true
+  },
   grid: {
     left: 0,
     right: '3%',
