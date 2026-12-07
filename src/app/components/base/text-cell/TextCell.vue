@@ -6,6 +6,7 @@
       :data-testid="testId"
       :value="modelValue"
       :class="$style.input"
+      autocomplete="off"
       type="text"
       @blur="focused = false"
       @focus="focus"
