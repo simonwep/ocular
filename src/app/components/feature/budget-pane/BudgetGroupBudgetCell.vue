@@ -35,6 +35,8 @@
         :name="`${budget.name} ${monthNames[month]}`"
         :testId="`${testId}-budget-${index}-${month}`"
         :modelValue="budget.values[month]"
+        @focus="emit('focus')"
+        @blur="emit('blur')"
         @update:modelValue="setBudget(budget.id, month, $event ?? 0)"
       />
     </CellMenu>
@@ -53,6 +55,8 @@ import type { DeepReadonly } from 'vue';
 
 const emit = defineEmits<{
   cellRendered: [InstanceType<typeof CurrencyCell>];
+  focus: [];
+  blur: [];
 }>();
 
 defineProps<{

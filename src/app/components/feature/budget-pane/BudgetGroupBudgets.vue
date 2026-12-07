@@ -21,8 +21,10 @@
       @click="removeBudget(budget.id)"
     />
 
-    <span :class="$style.header">
+    <span :class="[$style.header, { [$style.focused]: focusedBudgetIndex === index }]">
+      <RiArrowDropRightLine />
       <TextCell
+        :class="$style.input"
         :name="t('feature.budgetPane.budgetName', { name: budget.name })"
         :testId="`${testId}-budget-${index}-name`"
         :modelValue="budget.name"
@@ -38,6 +40,8 @@
       :index="index"
       :month="month"
       :testId="testId"
+      @focus="focusCurrencyCell(index, month)"
+      @blur="blurCurrencyCell"
       @cellRendered="onRefCallback"
     />
 
@@ -57,7 +61,7 @@ import BudgetGroupBudgetCell from '@components/feature/budget-pane/BudgetGroupBu
 import { useOrderedTemplateRefs } from '@composables/ordered-template-refs/useOrderedTemplateRefs.ts';
 import { useDataStore } from '@store/state';
 import { average, sum } from '@utils/array/array.ts';
-import { RiCloseCircleLine } from '@remixicon/vue';
+import { RiArrowDropRightLine, RiCloseCircleLine } from '@remixicon/vue';
 import { computed, shallowRef } from 'vue';
 import { useI18n } from 'vue-i18n';
 import type CurrencyCell from '@components/base/currency-cell/CurrencyCell.vue';
@@ -65,6 +69,10 @@ import type { DropOrder, ReorderEvent } from '@components/base/draggable/Draggab
 import type { DraggableStore } from '@components/base/draggable/store';
 import type { Budget } from '@store/state/types';
 import type { DeepReadonly } from 'vue';
+
+const emit = defineEmits<{
+  focusMonthCell: [month: number];
+}>();
 
 defineProps<{
   budgets: DeepReadonly<Budget[]>;
@@ -76,6 +84,7 @@ const { moveBudget, getBudget, getBudgetGroup, setBudgetName, removeBudget } = u
 const { onRefCallback, value: currencyCells } = useOrderedTemplateRefs<InstanceType<typeof CurrencyCell>>();
 const { t } = useI18n();
 
+const focusedBudgetIndex = shallowRef(-1);
 const dropLine = shallowRef<{ type: DropOrder; target: string } | undefined>();
 
 const buildDraggableText = (store: DraggableStore) => {
@@ -106,6 +115,16 @@ const reorder = (evt: ReorderEvent) => {
   moveBudget(evt.source, evt.target, evt.type === 'after');
 };
 
+const focusCurrencyCell = (budgetIndex: number, monthIndex: number) => {
+  focusedBudgetIndex.value = budgetIndex;
+  emit('focusMonthCell', monthIndex);
+};
+
+const blurCurrencyCell = () => {
+  focusedBudgetIndex.value = -1;
+  emit('focusMonthCell', -1);
+};
+
 defineExpose({
   currencyCells: computed(() => currencyCells.map((v) => v.input).filter((v) => !!v) as HTMLInputElement[])
 });
@@ -113,9 +132,31 @@ defineExpose({
 
 <style lang="scss" module>
 .header {
+  display: flex;
+  align-items: center;
   font-style: italic;
   font-size: var(--input-field-font-size);
   font-weight: var(--font-weight-m);
+
+  .input {
+    margin-bottom: 1px;
+  }
+
+  svg {
+    fill: var(--c-primary);
+    transition: all var(--transition-s);
+    margin: -2px 0;
+    width: 0;
+  }
+
+  &.focused {
+    font-weight: var(--font-weight-xl);
+
+    svg {
+      width: auto;
+      margin: -2px -6px;
+    }
+  }
 }
 
 .meta {

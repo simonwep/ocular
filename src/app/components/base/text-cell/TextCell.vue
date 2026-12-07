@@ -17,6 +17,7 @@
 
 <script lang="ts" setup>
 import { computed, nextTick, ref, useCssModule, useTemplateRef } from 'vue';
+import type { ClassNames } from '@utils/types.ts';
 
 const modelValue = defineModel<string>();
 
@@ -25,6 +26,7 @@ const props = withDefaults(
     inline?: boolean;
     name?: string;
     testId?: string;
+    class?: ClassNames;
   }>(),
   {
     inline: false
@@ -36,6 +38,7 @@ const styles = useCssModule();
 const focused = ref(false);
 
 const classes = computed(() => [
+  props.class,
   styles.textInput,
   {
     [styles.empty]: !modelValue.value,
@@ -57,23 +60,24 @@ const change = (e: Event) => {
 .textInput {
   position: relative;
   display: inline-block;
-  width: 100%;
+  width: calc(100% - 2px);
 
   .input {
     all: unset;
     max-width: var(--input-field-max-width);
     overflow: hidden;
     text-overflow: ellipsis;
+    width: 100%;
   }
 
   &:not(.inline) {
     border-radius: var(--border-radius-s);
     font-size: var(--input-field-font-size);
     transition: all var(--input-field-transition);
+    padding: 2px 4px;
 
     .input {
       max-height: 100%;
-      padding: 2px 4px;
       caret-color: var(--input-field-caret-color);
 
       &::-webkit-outer-spin-button,

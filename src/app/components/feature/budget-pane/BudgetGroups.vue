@@ -10,8 +10,15 @@
       v-for="(month, index) of months"
       :key="month"
       :data-testid="`month-${index}-name`"
-      :class="[$style.month, { [$style.current]: isCurrentMonth(index) }]"
+      :class="[
+        $style.month,
+        {
+          [$style.current]: isCurrentMonth(index),
+          [$style.focused]: focusedMonthCell === index
+        }
+      ]"
     >
+      <RiArrowDropRightLine />
       <span>{{ month }}</span>
     </span>
     <span :class="$style.month" />
@@ -46,6 +53,7 @@
       :allowDelete="allowDelete"
       :group="group"
       :testId="`group-${index}`"
+      @focusMonthCell="focusedMonthCell = $event"
       @visible="visibleGroups.add(group.id)"
       @hidden="visibleGroups.delete(group.id)"
     />
@@ -73,7 +81,7 @@ import { useStateUtils } from '@composables/state-utils/useStateUtils.ts';
 import { useMonthNames } from '@composables/time/useMonthNames.ts';
 import { useSettingsStore } from '@store/settings';
 import { useDataStore } from '@store/state';
-import { RiAddCircleLine, RiLockLine, RiLockUnlockLine } from '@remixicon/vue';
+import { RiAddCircleLine, RiArrowDropRightLine, RiLockLine, RiLockUnlockLine } from '@remixicon/vue';
 import { computed, ref, shallowReactive } from 'vue';
 import { useI18n } from 'vue-i18n';
 
@@ -89,6 +97,7 @@ const { state: settings } = useSettingsStore();
 const { t } = useI18n();
 
 const visibleGroups = shallowReactive(new Set<string>());
+const focusedMonthCell = ref(-1);
 const allowDelete = ref(false);
 const groups = computed(() => state[props.type]);
 
@@ -137,17 +146,37 @@ const totals = computed(() => {
 }
 
 .month {
+  display: flex;
+  align-items: center;
   position: sticky;
   background: var(--app-background);
   text-align: right;
   height: 24px;
   top: 0;
 
+  > svg {
+    fill: var(--c-primary);
+    transition: all var(--transition-s);
+    transform: translateY(15%) translateX(2px);
+    opacity: 0;
+  }
+
   &.current > span {
     background: var(--c-primary);
     color: var(--c-primary-text);
     padding: 1px 6px;
     border-radius: 100px;
+  }
+
+  &.focused {
+    > span {
+      font-weight: var(--font-weight-xl);
+    }
+
+    > svg {
+      transform: translateX(2px);
+      opacity: 1;
+    }
   }
 
   > span {

@@ -59,7 +59,13 @@
 
   <template v-else-if="!group.collapsed">
     <!-- Budgets -->
-    <BudgetGroupBudgets ref="budgetGroupBudgets" :budgets="group.budgets" :testId="testId" :allowDelete="allowDelete" />
+    <BudgetGroupBudgets
+      ref="budgetGroupBudgets"
+      :budgets="group.budgets"
+      :testId="testId"
+      :allowDelete="allowDelete"
+      @focusMonthCell="emit('focusMonthCell', $event)"
+    />
 
     <!-- Footer -->
     <span />
@@ -93,6 +99,7 @@ import type { DraggableStore } from '@components/base/draggable/store.ts';
 import type { BudgetGroup } from '@store/state/types';
 
 const emit = defineEmits<{
+  focusMonthCell: [month: number];
   visible: [];
   hidden: [];
 }>();

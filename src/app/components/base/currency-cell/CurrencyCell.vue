@@ -6,7 +6,7 @@
     :name="name"
     :value="value"
     :data-testid="testId"
-    @blur="focused = false"
+    @blur="blur"
     @focus="focus"
     @input="change"
     @keydown.enter="input?.blur()"
@@ -20,6 +20,11 @@ import { evalMathExpression } from '@utils/eval-math-expression/evalMathExpressi
 import { computed, nextTick, ref, useTemplateRef, watch } from 'vue';
 
 const modelValue = defineModel<number>();
+
+const emit = defineEmits<{
+  focus: [];
+  blur: [];
+}>();
 
 const props = withDefaults(
   defineProps<{
@@ -53,6 +58,12 @@ const value = computed(() =>
 const focus = () => {
   focused.value = true;
   nextTick(() => input.value?.select());
+  emit('focus');
+};
+
+const blur = () => {
+  focused.value = false;
+  emit('blur');
 };
 
 const change = (e: Event) => {
