@@ -46,7 +46,11 @@ const tokenize = (expression: string, separators: Separators): Token[] => {
     }
 
     if (['+', '-', '*', '/'].includes(char)) {
-      tokens.push({ type: 'operator', value: char });
+      const previousToken = tokens.at(-1);
+      const isUnaryMinus =
+        char === '-' && (!previousToken || previousToken.type === 'operator' || previousToken.type === 'left-paren');
+
+      tokens.push({ type: 'operator', value: isUnaryMinus ? 'u-' : char });
       i++;
       continue;
     }
@@ -77,7 +81,8 @@ const toPostfix = (tokens: Token[]): Token[] => {
     '+': 1,
     '-': 1,
     '*': 2,
-    '/': 2
+    '/': 2,
+    'u-': 3
   };
 
   for (const token of tokens) {
@@ -87,6 +92,11 @@ const toPostfix = (tokens: Token[]): Token[] => {
         break;
 
       case 'operator':
+        if (token.value === 'u-') {
+          operatorStack.push(token);
+          break;
+        }
+
         while (
           operatorStack.length > 0 &&
           operatorStack.at(-1)!.type === 'operator' &&
@@ -138,6 +148,15 @@ const evaluatePostfix = (tokens: Token[]): number => {
     if (token.type === 'number') {
       stack.push(token.value as number);
     } else if (token.type === 'operator') {
+      if (token.value === 'u-') {
+        if (stack.length === 0) {
+          throw new Error('Invalid expression');
+        }
+
+        stack.push(-stack.pop()!);
+        continue;
+      }
+
       if (stack.length < 2) {
         throw new Error('Invalid expression');
       }

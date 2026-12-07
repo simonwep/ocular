@@ -48,6 +48,14 @@ test('Evaluate expressions correctly without errors', async ({ page }) => {
   await page.getByTestId('group-0-budget-0-0').blur();
   await expect(page.getByTestId('group-0-budget-0-0')).toHaveValue('450');
 
+  await page.getByTestId('group-0-budget-0-0').fill('-50');
+  await page.getByTestId('group-0-budget-0-0').blur();
+  await expect(page.getByTestId('group-0-budget-0-0')).toHaveValue('-50');
+
+  await page.getByTestId('group-0-budget-0-0').fill('50 - 100');
+  await page.getByTestId('group-0-budget-0-0').blur();
+  await expect(page.getByTestId('group-0-budget-0-0')).toHaveValue('-50');
+
   // Support comma and dot notation
   await page.getByTestId('group-0-budget-0-0').fill('1,000 + 2.000');
   await page.getByTestId('group-0-budget-0-0').blur();

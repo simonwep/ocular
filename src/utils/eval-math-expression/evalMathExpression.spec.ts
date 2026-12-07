@@ -15,6 +15,14 @@ it('evaluates subtraction correctly', () => {
   expect(evalMathExpression('10 - 20', us)).toBe(-10);
 });
 
+it('evaluates negative numbers correctly', () => {
+  expect(evalMathExpression('-5', us)).toBe(-5);
+  expect(evalMathExpression('2 * -3', us)).toBe(-6);
+  expect(evalMathExpression('2 - -3', us)).toBe(5);
+  expect(evalMathExpression('-(2 + 3)', us)).toBe(-5);
+  expect(evalMathExpression('-1,5', de)).toBe(-1.5);
+});
+
 it('evaluates multiplication correctly', () => {
   expect(evalMathExpression('2 * 3', us)).toBe(6);
   expect(evalMathExpression('10 * 20', us)).toBe(200);
