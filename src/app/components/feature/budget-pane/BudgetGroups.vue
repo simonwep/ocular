@@ -18,8 +18,10 @@
         }
       ]"
     >
-      <RiArrowDropRightLine />
-      <span>{{ month }}</span>
+      <span>
+        <RiArrowDropRightLine />
+        <span>{{ month }}</span>
+      </span>
     </span>
     <span :class="$style.month" />
     <span :class="$style.month" />
@@ -148,17 +150,31 @@ const totals = computed(() => {
 .month {
   display: flex;
   align-items: center;
+  justify-content: flex-end;
   position: sticky;
   background: var(--app-background);
   text-align: right;
   height: 24px;
   top: 0;
 
-  > svg {
-    fill: var(--c-primary);
-    transition: all var(--transition-s);
-    transform: translateY(15%) translateX(2px);
-    opacity: 0;
+  > span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-m);
+
+    > svg {
+      position: absolute;
+      left: -20px;
+      margin-top: 2px;
+      flex-shrink: 0;
+      fill: var(--c-primary);
+      transition: all var(--transition-s);
+      transform: translateY(-15%);
+      opacity: 0;
+    }
   }
 
   &.current > span {
@@ -168,20 +184,13 @@ const totals = computed(() => {
     border-radius: 100px;
   }
 
-  &.focused {
-    > span {
-      font-weight: var(--font-weight-xl);
-    }
+  &.focused > span {
+    font-weight: var(--font-weight-xl);
 
     > svg {
-      transform: translateX(2px);
+      transform: none;
       opacity: 1;
     }
-  }
-
-  > span {
-    font-size: var(--font-size-xs);
-    font-weight: var(--font-weight-m);
   }
 }
 

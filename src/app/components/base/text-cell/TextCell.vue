@@ -61,7 +61,7 @@ const change = (e: Event) => {
 .textInput {
   position: relative;
   display: inline-block;
-  width: calc(100% - 2px);
+  flex-grow: 1;
 
   .input {
     all: unset;
