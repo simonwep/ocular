@@ -104,7 +104,6 @@ onUnmounted(() => window.removeEventListener('keydown', onKeyDown));
 .backdrop {
   position: absolute;
   transition: all var(--transition-m);
-  -webkit-backdrop-filter: blur(2px);
   backdrop-filter: blur(2px);
   inset: 0 0 0 0;
   z-index: -1;
@@ -116,7 +115,6 @@ onUnmounted(() => window.removeEventListener('keydown', onKeyDown));
   }
 
   .backdrop {
-    -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
 }

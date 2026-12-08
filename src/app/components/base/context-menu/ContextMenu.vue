@@ -149,7 +149,6 @@ provide<ContextMenuStore>(ContextMenuStoreKey, {
 .list {
   display: flex;
   flex-direction: column;
-  -webkit-backdrop-filter: var(--context-menu-backdrop);
   backdrop-filter: var(--context-menu-backdrop);
   box-shadow: var(--context-menu-shadow);
   border-radius: var(--border-radius-m);

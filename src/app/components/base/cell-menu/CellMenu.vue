@@ -71,7 +71,6 @@ const triggerAction = (action: CellMenuAction) => {
   border-radius: var(--border-radius-m);
   box-shadow: var(--cell-menu-shadow);
   backdrop-filter: var(--cell-menu-backdrop);
-  -webkit-backdrop-filter: var(--cell-menu-backdrop);
   overflow: hidden;
 
   .item {
