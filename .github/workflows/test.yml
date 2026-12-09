@@ -65,23 +65,23 @@ jobs:
       - name: Setup repository
         uses: $/.github/workflows/actions/setup-repository
 
-      - name: Build testing app
-        run: pnpm build
-        env:
-          OCULAR_GENESIS_HOST: /api
-          OCULAR_HYBRID_MODE: true
+      - parallel:
+        - name: Build frontend
+          run: pnpm build
+          env:
+            OCULAR_GENESIS_HOST: /api
+            OCULAR_HYBRID_MODE: true
 
-      - name: Prepare .env
-        run: cp genesis/.env.example genesis/.env
+        - name: Build backend
+          run: go -C genesis build
 
-      - name: Start backend
-        run: pnpm dev:backend >genesis.log 2>&1 &
+        - name: Prepare backend .env
+          run: cp genesis/.env.example genesis/.env
 
-      - name: Wait for backend to be healthy
-        uses: $/.github/workflows/actions/wait-for-health-check
-        with:
-          host: localhost:8080
-          endpoint: health
+      - name: Run backend
+        id: backend
+        background: true
+        run: ./genesis/genesis start
 
       - name: Install playwright browsers
         run: pnpm exec playwright install --with-deps firefox
@@ -89,18 +89,13 @@ jobs:
       - name: Run e2e tests
         run: pnpm test:e2e
 
+      - name: Stop backend
+        cancel: backend
+
       - name: Upload test results
         uses: actions/upload-artifact@v7.0.2
         if: ${{ failure() }}
         with:
           name: test-results
           path: test-results/
-          retention-days: 7
-
-      - name: Upload service logs
-        uses: actions/upload-artifact@v7.0.2
-        if: ${{ failure() }}
-        with:
-          name: service-logs
-          path: "*.log"
           retention-days: 7
