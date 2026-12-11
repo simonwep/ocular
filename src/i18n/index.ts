@@ -1,3 +1,4 @@
+import ar from './locales/ar.json?url';
 import cze from './locales/cze.json?url';
 import de from './locales/de.json?url';
 import en from './locales/en.json?url';
@@ -30,7 +31,8 @@ const localeUrls = {
   fr,
   id,
   ja,
-  'pt-br': ptbr
+  'pt-br': ptbr,
+  ar
 };
 
 export const availableLocales = Object.keys(localeUrls);
