@@ -1,0 +1,361 @@
+{
+  "navigation": {
+    "tools": {
+      "tools": "الأدوات",
+      "changePassword": {
+        "change": "تغيير كلمة المرور",
+        "current": "كلمة المرور الحالية",
+        "new": "كلمة المرور الجديدة",
+        "invalid": "كلمة المرور الحالية غير صحيحة.",
+        "unknownError": "حدث خطأ ما، يرجى المحاولة مرة أخرى لاحقًا."
+      },
+      "copyPaste": {
+        "copyPasteData": "نسخ / لصق البيانات",
+        "copyPasteDataFromOneYearToAnother": "نسخ / لصق البيانات من سنة إلى أخرى",
+        "fromYear": "من سنة",
+        "copyTheseGroupsFromIncome": "انسخ هذه المجموعات من الدخل",
+        "andTheseGroupsFromExpenses": "وهذه المجموعات من المصروفات",
+        "nothingToAddAnymore": "لا يوجد ما يمكن إضافته بعد الآن...",
+        "toYear": "إلى سنة",
+        "includeValues": "تضمين القيم",
+        "transferData": "نقل البيانات"
+      },
+      "demo": {
+        "loadDemoData": "تحميل بيانات تجريبية",
+        "overwriteExistingData": "توجد بيانات بالفعل، هل تريد استبدالها؟"
+      },
+      "deleteYear": {
+        "delete": "إزالة {year}",
+        "confirm": "هل أنت متأكد من أنك تريد إزالة {year}؟"
+      },
+      "export": {
+        "export": "تصدير كملف json"
+      },
+      "import": {
+        "import": "استيراد من ملف json",
+        "what": {
+          "google": "ملف الميزانية السنوية من Google Sheets",
+          "ocular": "ملف تم تصديره سابقًا",
+          "title": "ماذا تريد أن تستورد؟"
+        },
+        "ocular": {
+          "pickFile": "اختر ملف .json الذي تريد استيراده",
+          "import": "استيراد بيانات Ocular"
+        },
+        "google": {
+          "import": "استيراد بيانات Google",
+          "expenses": "Expenses.csv",
+          "income": "Income.csv"
+        }
+      },
+      "privacyMode": {
+        "disable": "التبديل إلى الوضع العام",
+        "enable": "التبديل إلى وضع الخصوصية"
+      }
+    },
+    "info": {
+      "about": "حول Ocular",
+      "github": "اطّلع على هذا المشروع على {link}، وفكّر في تقديم {donation} لاستمراره!",
+      "madeWithLove": "صُنع بـ ❤️ بواسطة Simon",
+      "meta": "{version} / {date} / {sha}",
+      "donation": "تبرّع"
+    },
+    "theme": {
+      "change": "تغيير سمة الألوان"
+    },
+    "year": {
+      "change": "التبديل إلى سنة أخرى"
+    },
+    "auth": {
+      "welcomeBack": "مرحبًا بعودتك!",
+      "signIn": "تسجيل الدخول",
+      "username": "اسم المستخدم",
+      "password": "كلمة المرور",
+      "loginNotAvailable": "تسجيل الدخول غير متاح، لم يتم إعداد الخادم الخلفي.",
+      "loginNotAvailableDueToHttp": "قد لا يعمل تسجيل الدخول إذا تم الوصول إلى الصفحة عبر HTTP. تأكد من تعيين GENESIS_JWT_COOKIE_ALLOW_HTTP إلى true في ملف .env، أو الأفضل من ذلك استخدام HTTPS للوصول إلى التطبيق.",
+      "incorrectUsernameOrPassword": "فشل تسجيل الدخول، اسم المستخدم و/أو كلمة المرور غير صحيحة.",
+      "tooManyFailedAttempts": "محاولات تسجيل دخول فاشلة كثيرة، أعد المحاولة {duration}.",
+      "sessionExpired": "انتهت الجلسة، يرجى تسجيل الدخول مرة أخرى باسم {user} لمزامنة تغييراتك."
+    },
+    "admin": {
+      "settings": "إعدادات المسؤول",
+      "createUser": "إنشاء مستخدم",
+      "username": "اسم المستخدم",
+      "password": "كلمة المرور",
+      "admin": "مسؤول",
+      "conflict": "يوجد مستخدم بهذا الاسم بالفعل.",
+      "error": "حدث خطأ ما، يرجى المحاولة مرة أخرى لاحقًا.",
+      "deleteUserConfirmation": "هل أنت متأكد من أنك تريد حذف هذا المستخدم؟",
+      "manageUsers": "إدارة المستخدمين",
+      "noUsersFound": "لم يتم العثور على مستخدمين..."
+    },
+    "settings": {
+      "settings": "الإعدادات",
+      "language": "اللغة",
+      "currency": "العملة",
+      "firstMonthOfYear": "أول شهر في السنة",
+      "carryOverNetSavings": "ترحيل صافي المدخرات",
+      "carryOverNetSavingsInfo": "عند التفعيل، سيتم ترحيل صافي المدخرات من السنة السابقة إلى السنة التالية.",
+      "showAnimationsAndTransitions": "إظهار الحركات والانتقالات",
+      "switchNumberSeparators": "تبديل الفواصل ({old} ↔ {new})",
+      "showMinimumFractionDigits": "إظهار منزلتين عشريتين دائمًا ({old} ↔ {new})"
+    },
+    "update": {
+      "updateApp": "تحديث التطبيق"
+    }
+  },
+  "page": {
+    "income": {
+      "title": "الدخل",
+      "incomeFor": "الدخل لسنة {year}"
+    },
+    "expenses": {
+      "title": "المصروفات",
+      "expensesFor": "المصروفات لسنة {year}"
+    },
+    "dashboard": {
+      "income": "الدخل",
+      "expenses": "المصروفات",
+      "endingBalance": "الرصيد الختامي",
+      "budgetFor": "الميزانية السنوية لسنة {year}",
+      "summary": {
+        "title": "لوحة المعلومات",
+        "netSavings": "صافي المدخرات"
+      },
+      "overview": {
+        "title": "لوحة المعلومات",
+        "remainingBalance": "الرصيد المتبقي حتى {year}",
+        "yearInThePast": "السنة في الماضي",
+        "yearInTheFuture": "السنة في المستقبل",
+        "yearEnding": "هذه السنة تقترب من نهايتها...",
+        "downloadAsPNG": "تنزيل بصيغة PNG",
+        "downloadAsSVG": "تنزيل بصيغة SVG",
+        "jumpToIncome": "الانتقال إلى دخل سنة {year}",
+        "jumpToExpenses": "الانتقال إلى مصروفات سنة {year}",
+        "lastYear": "السنة الماضية",
+        "surplus": "فائض",
+        "deficit": "عجز",
+        "downloadChart": "تنزيل الرسم البياني",
+        "toggleBetweenAveragesAndTotals": "التبديل بين المتوسطات الشهرية / الإجماليات",
+        "toggleChartType": "تبديل نوع الرسم البياني",
+        "togglePercentages": "التبديل بين النسب المئوية / القيم المطلقة"
+      },
+      "allTime": {
+        "title": "لوحة المعلومات",
+        "incomeTrend": "اتجاه الدخل",
+        "allTimeFromTo": "كل الفترات من {from} إلى {to}",
+        "expensesTrend": "اتجاه المصروفات",
+        "yoyIncomeGrowth": "نمو الدخل السنوي",
+        "yoyExpenseGrowth": "نمو المصروفات السنوي",
+        "allTimeIncome": "إجمالي الدخل لكل الفترات",
+        "allTimeExpenses": "إجمالي المصروفات لكل الفترات",
+        "allTimeSavings": "إجمالي المدخرات لكل الفترات"
+      },
+      "compare": {
+        "title": "مقارنة السنوات",
+        "compareThisYear": "قارن هذه السنة",
+        "againstThisYear": "مع هذه السنة",
+        "minimumTwoYearsRequired": "يجب أن تكون لديك بيانات لسنتين على الأقل لإجراء المقارنة.",
+        "upComparedTo": "\"{name}\" ارتفع بنسبة {percent} (+{absolute}) مقارنةً بـ {year}",
+        "downComparedTo": "\"{name}\" انخفض بنسبة {percent} (-{absolute}) مقارنةً بـ {year}",
+        "sameAs": "\"{name}\" كما هو في {year} ({absolute})",
+        "toggleControls": "إظهار/إخفاء عناصر التحكم",
+        "comparingYearWithYear": "مقارنة {a} مع {b}"
+      }
+    }
+  },
+  "feature": {
+    "budgetGroup": {
+      "budgetGroupsHidden": "لا توجد مجموعات ميزانية لإخفائها. | تم إخفاء مجموعة ميزانية واحدة. | تم إخفاء {count} من مجموعات الميزانية.",
+      "newBudget": "ميزانية جديدة"
+    },
+    "statusBar": {
+      "synchronizationFailedDueToNetworkError": "فشلت المزامنة بسبب خطأ في الشبكة!",
+      "retryingPleaseWait": "جارٍ إعادة المحاولة، يرجى الانتظار...",
+      "retrySynchronization": "إعادة محاولة المزامنة",
+      "noBackendAttached": "لم يتم إعداد خادم خلفي، التطبيق يعمل في الوضع التجريبي. لن يتم حفظ البيانات.",
+      "newVersionAvailable": "يتوفر إصدار جديد!",
+      "dismiss": "تجاهل",
+      "newVersionRequired": "يلزم إصدار جديد لمواصلة استخدام التطبيق. يرجى تحديث الصفحة للترقية."
+    },
+    "budgetPane": {
+      "addGroup": "إضافة مجموعة",
+      "newGroup": "مجموعة جديدة",
+      "append": "نقل “{from}” بعد “{to}”",
+      "average": "المتوسط",
+      "move": "نقل “{from}”",
+      "moveInto": "نقل “{from}” إلى داخل “{to}”",
+      "prepend": "نقل “{from}” قبل “{to}”",
+      "fillRow": "تعبئة الصف",
+      "fillRowToRight": "تعبئة حتى النهاية",
+      "total": "الإجمالي",
+      "totals": "الإجماليات",
+      "groupName": "اسم المجموعة ({name})",
+      "budgetName": "اسم الميزانية ({name}"
+    },
+    "chartPlaceholder": {
+      "placeholder": "ابدأ بتعبئة علامتَي تبويب الدخل / المصروفات! :)"
+    },
+    "templates": {
+      "demo": {
+        "expenses": {
+          "children": "الأطفال",
+          "debt": "الديون",
+          "education": "التعليم",
+          "entertainment": "الترفيه",
+          "everyday": "الاحتياجات اليومية",
+          "gifts": "الهدايا",
+          "healthMedical": "الصحة / الرعاية الطبية",
+          "home": "المنزل",
+          "insurance": "التأمين",
+          "transportation": "المواصلات",
+          "travel": "السفر",
+          "utilities": "المرافق"
+        },
+        "budgets": {
+          "activities": "الأنشطة",
+          "medical": "الرعاية الطبية",
+          "childcare": "رعاية الأطفال",
+          "school": "المدرسة",
+          "other": "أخرى",
+          "studentLoans": "قروض الطلاب",
+          "musicLessons": "دروس الموسيقى",
+          "concertsShows": "الحفلات/العروض",
+          "music": "الموسيقى",
+          "theatrePlays": "المسرح/المسرحيات",
+          "groceries": "البقالة",
+          "restaurants": "المطاعم",
+          "personalSupplies": "المستلزمات الشخصية",
+          "subscriptions": "الاشتراكات",
+          "gifts": "الهدايا",
+          "donationsCharity": "التبرعات (الأعمال الخيرية)",
+          "doctorsDentalVision": "الأطباء/الأسنان/النظر",
+          "rentMortgage": "الإيجار/الرهن العقاري",
+          "propertyTaxes": "ضرائب العقارات",
+          "car": "السيارة",
+          "health": "الصحة",
+          "fuel": "الوقود",
+          "supplies": "المستلزمات",
+          "airfare": "تذاكر الطيران",
+          "hotels": "الفنادق",
+          "phone": "الهاتف",
+          "internet": "الإنترنت",
+          "electricity": "الكهرباء",
+          "gas": "الغاز",
+          "water": "المياه"
+        },
+        "income": {
+          "wages": "الأجور",
+          "paySlip": "قسيمة الراتب",
+          "bonus": "المكافآت",
+          "other": "أخرى",
+          "interestIncome": "دخل الفوائد",
+          "dividends": "أرباح الأسهم"
+        }
+      },
+      "base": {
+        "group": {
+          "children": "الأطفال",
+          "debt": "الديون",
+          "education": "التعليم",
+          "entertainment": "الترفيه",
+          "everyday": "الاحتياجات اليومية",
+          "gifts": "الهدايا",
+          "healthMedical": "الصحة / الرعاية الطبية",
+          "home": "المنزل",
+          "insurance": "التأمين",
+          "pets": "الحيوانات الأليفة",
+          "technology": "التقنية",
+          "transportation": "المواصلات",
+          "travel": "السفر",
+          "utilities": "المرافق",
+          "other": "أخرى",
+          "wages": "الأجور"
+        },
+        "category": {
+          "activities": "الأنشطة",
+          "medical": "الرعاية الطبية",
+          "childcare": "رعاية الأطفال",
+          "clothing": "الملابس",
+          "school": "المدرسة",
+          "toys": "الألعاب",
+          "other": "أخرى",
+          "creditCards": "بطاقات الائتمان",
+          "studentLoans": "قروض الطلاب",
+          "otherLoans": "قروض أخرى",
+          "taxes": "الضرائب",
+          "tuition": "الرسوم الدراسية",
+          "books": "الكتب",
+          "musicLessons": "دروس الموسيقى",
+          "concertsShows": "الحفلات/العروض",
+          "games": "الألعاب الإلكترونية",
+          "hobbies": "الهوايات",
+          "films": "الأفلام",
+          "music": "الموسيقى",
+          "outdoorActivities": "الأنشطة الخارجية",
+          "photography": "التصوير",
+          "sport": "الرياضة",
+          "theatrePlays": "المسرح/المسرحيات",
+          "tv": "التلفاز",
+          "groceries": "البقالة",
+          "restaurants": "المطاعم",
+          "personalSupplies": "المستلزمات الشخصية",
+          "clothes": "الملابس",
+          "laundryDryCleaning": "الغسيل/التنظيف الجاف",
+          "hairBeauty": "الشعر/التجميل",
+          "subscriptions": "الاشتراكات",
+          "gifts": "الهدايا",
+          "donationsCharity": "التبرعات (الأعمال الخيرية)",
+          "doctorsDentalVision": "الأطباء/الأسنان/النظر",
+          "specialistCare": "الرعاية التخصصية",
+          "pharmacy": "الصيدلية",
+          "emergency": "الطوارئ",
+          "rentMortgage": "الإيجار/الرهن العقاري",
+          "propertyTaxes": "ضرائب العقارات",
+          "furnishings": "الأثاث",
+          "lawnGarden": "العشب/الحديقة",
+          "supplies": "المستلزمات",
+          "maintenance": "الصيانة",
+          "improvements": "التحسينات",
+          "moving": "الانتقال",
+          "car": "السيارة",
+          "health": "الصحة",
+          "homeInsurance": "المنزل",
+          "life": "الحياة",
+          "food": "الطعام",
+          "vetMedical": "البيطري/الرعاية الطبية",
+          "domainsAndHosting": "النطاقات والاستضافة",
+          "onlineServices": "الخدمات الإلكترونية",
+          "hardware": "الأجهزة",
+          "software": "البرمجيات",
+          "fuel": "الوقود",
+          "carPayments": "أقساط السيارة",
+          "repairs": "الإصلاحات",
+          "registrationLicense": "التسجيل/الرخصة",
+          "publicTransit": "النقل العام",
+          "airfare": "تذاكر الطيران",
+          "hotels": "الفنادق",
+          "transportation": "المواصلات",
+          "phone": "الهاتف",
+          "internet": "الإنترنت",
+          "electricity": "الكهرباء",
+          "heatGas": "التدفئة/الغاز",
+          "water": "المياه",
+          "category1": "[الفئة 1]",
+          "category2": "[الفئة 2]",
+          "paySlip": "قسيمة الراتب",
+          "tips": "الإكراميات",
+          "bonus": "المكافآت",
+          "commission": "العمولة",
+          "transferFromSavings": "تحويل من المدخرات",
+          "interestIncome": "دخل الفوائد",
+          "dividends": "أرباح الأسهم",
+          "refunds": "المبالغ المستردة"
+        }
+      }
+    },
+    "undoButton": {
+      "undo": "التراجع عن آخر إجراء"
+    }
+  }
+}
