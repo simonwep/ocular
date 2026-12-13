@@ -1,8 +1,8 @@
-import { type AssistantMessageEvent, CopilotClient } from '@github/copilot-sdk';
+import { type AssistantMessageEvent, CopilotClient } from '@microsoft/copilot-sdk';
 
 export type AiClient = ReturnType<typeof createAiClient>;
 
-const client = new CopilotClient();
+const client = new CopilotClient({ mode: 'empty' });
 await client.start();
 
 // We can't import CopilotSession as prettier, and ESLint keep fixing themselse in an infinite loop
@@ -21,17 +21,22 @@ export const createAiClient = () => ({
     const { promise, reject, resolve } = Promise.withResolvers<T>();
 
     session ??= await client.createSession({
-      model: 'gpt-5.4-mini',
-      reasoningEffort: 'low',
-      enableSkills: false,
-      enableCitations: false,
-      enableFileHooks: false,
-      enableMcpApps: false,
-      enableSessionTelemetry: false,
-      enableSessionStore: false,
-      enableHostGitOperations: false,
+      model: 'gpt-6-luna',
+      inference: {
+        enableCitations: false
+      },
+      tools: { availableTools: [] },
+      skills: { enabled: false },
+      hooks: { enableRepositoryHooks: false },
+      mcp: { enableApps: false },
+      github: { telemetryEnabled: false },
+      state: { enableCrossSessionStore: false },
+      git: { enableHostGitOperations: false },
       enableConfigDiscovery: false,
-      enableOnDemandInstructionDiscovery: false
+      instructions: {
+        skipCustomInstructions: true,
+        onDemandDiscovery: false
+      }
     });
 
     const onMessage = (event: AssistantMessageEvent) => {
