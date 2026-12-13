@@ -9,7 +9,7 @@
 Ocular is a small budgeting app, initially implemented as an alternative to Google sheet's annual budget planner.
 Its goal is **not** to track individual expenses, work with multiple currencies at a time or anything related (if you're looking for something like this, check out [firefly-iii](https://www.firefly-iii.org/)).
 
-If you are not sure if it's something for you, check out the [demo](https://simonwep.github.io/ocular/demo#demo).
+If you are not sure if it's something for you, check out the [demo](https://ocularbudget.org/demo#demo).
 
 This app comes with its own backend, so the only thing you need to do is to host it somewhere.
 **Your data stays on your server** and is not shared with anyone else!

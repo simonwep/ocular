@@ -11,7 +11,7 @@ hero:
   actions:
     - theme: brand
       text: Live Demo ✨
-      link: https://simonwep.github.io/ocular/demo#demo
+      link: https://ocularbudget.org/demo#demo
     - theme: alt
       text: Quickstart
       link: pages/quickstart

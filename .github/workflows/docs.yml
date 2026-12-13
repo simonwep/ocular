@@ -35,7 +35,7 @@ jobs:
         env:
           OCULAR_BUILD_VERSION: nightly
           OCULAR_BUILD_SHA: ${{ steps.vars.outputs.sha_short }}
-          OCULAR_BASE_URL: /ocular/demo/
+          OCULAR_BASE_URL: /demo/
 
       - name: Build docs
         run: pnpm docs:build

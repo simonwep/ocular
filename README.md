@@ -6,13 +6,13 @@
 
 
 <h3 align="center">
-  ✨ <a href="https://simonwep.github.io/ocular">Ocular</a> - Helps you see your budgets more clearly ✨
+  ✨ <a href="https://ocularbudget.org/">Ocular</a> - Helps you see your budgets more clearly ✨
 </h3>
 
 <h6 align="center">
-  <a href="https://simonwep.github.io/ocular/demo">Show me the demo</a> /
-  <a href="https://simonwep.github.io/ocular/pages/quickstart">Getting started</a> /
-  <a href="https://simonwep.github.io/ocular/pages/deploy">Deploy it!</a>
+  <a href="https://ocularbudget.org/demo">Show me the demo</a> /
+  <a href="https://ocularbudget.org/pages/quickstart">Getting started</a> /
+  <a href="https://ocularbudget.org/pages/deploy">Deploy it!</a>
 </h6>
 
 <h6 align="center">
@@ -28,7 +28,7 @@
 ## Features
 
 - ⭐ Handcrafted. No AI used during development, except for translations.
-- 🏠 Self-hosted. [Deploy it](https://simonwep.github.io/ocular/pages/deploy.html) via docker in seconds.
+- 🏠 Self-hosted. [Deploy it](https://ocularbudget.org/pages/deploy.html) via docker in seconds.
 - 🎨 Themed, light and dark mode.
 - 🌍 Multi-language and support for all common currencies.
 - 📱 Installable as a Progressive Web App and optimized for mobile devices.
@@ -47,7 +47,7 @@
 
 ## Links
 
-- 📄 The documentation is hosted [here](https://simonwep.github.io/ocular/) including a [fully featured demo](https://simonwep.github.io/ocular/demo/dashboard#demo)
+- 📄 The documentation is hosted [here](https://ocularbudget.org/) including a [fully featured demo](https://ocularbudget.org/demo/dashboard#demo)
 - ✨ Upcoming features for the next minor versions can be found under [milestones](https://github.com/simonwep/ocular/milestones)
 - 🚀 The latest release including feature list can be found under [releases](https://github.com/simonwep/ocular/releases)
 - 📦 Ocular is deployed as a single container, the images are uploaded under [packages](https://github.com/simonwep/ocular/pkgs/container/ocular)
@@ -59,4 +59,4 @@
 <img width="1660" height="1070" alt="All-time Overview" src="https://github.com/user-attachments/assets/09bf8cf4-acf0-479c-bc28-e5f40a238279" /> <br/>
 <img width="1660" height="1070" alt="Demo expenses" src="https://github.com/user-attachments/assets/ed687574-6ae6-4af4-8ab4-f09e0907f4bf" />
 
-<p align="center"><i>...the rest is up to you to <a href="https://simonwep.github.io/ocular/demo">discover</a> ✨</i></p>
+<p align="center"><i>...the rest is up to you to <a href="https://ocularbudget.org/demo">discover</a> ✨</i></p>
