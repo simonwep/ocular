@@ -80,6 +80,10 @@ const rotateYear = (dir: -1 | 1) => {
     height: 100%;
     width: 26px;
   }
+
+  @media print {
+    display: none;
+  }
 }
 
 .activeYear {

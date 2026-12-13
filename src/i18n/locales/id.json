@@ -119,11 +119,11 @@
       "endingBalance": "Saldo akhir",
       "budgetFor": "Anggaran tahunan {year}",
       "summary": {
-        "title": "Dashboard",
+        "title": "Tabel",
         "netSavings": "Tabungan bersih"
       },
       "overview": {
-        "title": "Dashboard",
+        "title": "Grafik",
         "remainingBalance": "Sisa saldo hingga {year}",
         "yearInThePast": "Tahun sudah berlalu",
         "yearInTheFuture": "Tahun mendatang",
@@ -195,6 +195,9 @@
     },
     "chartPlaceholder": {
       "placeholder": "Mulailah dengan mengisi tab pemasukan/pengeluaran! :)"
+    },
+    "printButton": {
+      "printAsPdf": "Cetak sebagai PDF"
     },
     "templates": {
       "demo": {

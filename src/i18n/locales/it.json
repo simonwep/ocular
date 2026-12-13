@@ -119,11 +119,11 @@
       "endingBalance": "Saldo finale",
       "budgetFor": "Budget annuale del {year}",
       "summary": {
-        "title": "Dashboard",
+        "title": "Tabelle",
         "netSavings": "Risparmio Netto"
       },
       "overview": {
-        "title": "Dashboard",
+        "title": "Grafici",
         "remainingBalance": "Saldo residuo fino al {anno}",
         "yearInThePast": "Anno precedente",
         "yearInTheFuture": "Anno successivo",
@@ -195,6 +195,9 @@
     },
     "chartPlaceholder": {
       "placeholder": "Inizia a compilare le schede delle entrate e delle uscite! :)"
+    },
+    "printButton": {
+      "printAsPdf": "Stampa come PDF"
     },
     "templates": {
       "demo": {

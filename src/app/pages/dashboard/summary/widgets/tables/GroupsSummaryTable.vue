@@ -2,20 +2,34 @@
   <SummaryTable :title="title">
     <div :class="$style.table">
       <!-- Header -->
-      <span />
+      <span :class="$style.title">
+        <span :class="$style.text">{{ title }}</span>
+      </span>
       <span
         v-for="(month, index) of months"
         :key="month"
-        :class="[$style.bold, { [$style.currentMonth]: isCurrentMonth(index) }]"
+        :class="[$style.bold, $style.top, { [$style.currentMonth]: isCurrentMonth(index) }]"
       >
         <span>{{ month }}</span>
       </span>
-      <span :class="$style.bold">{{ t('feature.budgetPane.total') }}</span>
-      <span :class="$style.bold">{{ t('feature.budgetPane.average') }}</span>
+      <span :class="[$style.bold, $style.top]">{{ t('feature.budgetPane.total') }}</span>
+      <span :class="[$style.bold, $style.top, $style.right]">{{ t('feature.budgetPane.average') }}</span>
 
       <!-- Groups -->
       <template v-for="(group, groupIndex) of flatted" :key="group.id">
-        <span :data-testid="`${testId}-group-${groupIndex}`" :class="$style.bold">{{ group.name }}</span>
+        <span
+          :data-testid="`${testId}-group-${groupIndex}`"
+          :class="[
+            $style.bold,
+            $style.left,
+            {
+              [$style.top]: groupIndex === 0,
+              [$style.firstGroup]: groupIndex === 0
+            }
+          ]"
+        >
+          {{ group.name }}
+        </span>
         <span
           v-for="(amount, index) of group.totals"
           :key="index"
@@ -27,20 +41,20 @@
         >
           {{ n(amount) }}
         </span>
-        <span :class="$style.bold">{{ n(sum(group.totals)) }}</span>
-        <span :class="$style.bold">{{ n(average(group.totals)) }}</span>
+        <span :class="[$style.bold, { [$style.top]: !groupIndex }]">{{ n(sum(group.totals)) }}</span>
+        <span :class="[$style.bold, $style.right, { [$style.top]: !groupIndex }]">{{ n(average(group.totals)) }}</span>
       </template>
 
       <!-- Totals -->
       <template v-if="flatted.length > 1">
-        <span :class="$style.bold">{{ t('feature.budgetPane.total') }}</span>
-        <span v-for="(month, index) of months" :key="month" :class="$style.bold">
+        <span :class="[$style.bold, $style.left, $style.bottom]">{{ t('feature.budgetPane.total') }}</span>
+        <span v-for="(month, index) of months" :key="month" :class="[$style.bold, $style.bottom]">
           {{ n(sum(flatted.map((v) => v.totals[index]))) }}
         </span>
         <span :class="$style.underline">
           {{ n(sum(add(...flatted.map((v) => v.totals)))) }}
         </span>
-        <span :class="$style.underline">
+        <span :class="[$style.underline, $style.bottom, $style.right]">
           {{ n(average(add(...flatted.map((v) => v.totals)))) }}
         </span>
       </template>

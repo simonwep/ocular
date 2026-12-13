@@ -119,11 +119,11 @@
       "endingBalance": "Konečný Zůstatek",
       "budgetFor": "Ročná rozpočet pro rok {year}",
       "summary": {
-        "title": "Panel",
+        "title": "Tabulky",
         "netSavings": "Čisté Úspory"
       },
       "overview": {
-        "title": "Panel",
+        "title": "Grafy",
         "remainingBalance": "Zbývající Zůstatek do roku {year}",
         "yearInThePast": "Předchozí rok",
         "yearInTheFuture": "Příští rok",
@@ -195,6 +195,9 @@
     },
     "chartPlaceholder": {
       "placeholder": "Začněte vyplňováním tabulky záložek příjmů / výdajů! :)"
+    },
+    "printButton": {
+      "printAsPdf": "Tisknout jako PDF"
     },
     "templates": {
       "demo": {

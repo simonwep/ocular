@@ -7,6 +7,7 @@
     :icon="buildDraggableIcon"
     :text="buildDraggableText"
     :testId="`group-${index}-dragger`"
+    :class="$style.printHidden"
     :target="['budget-groups']"
     name="budget-groups"
     @drop="reorder"
@@ -17,6 +18,7 @@
     :testId="`${testId}-delete`"
     :disabled="!allowDelete"
     :icon="RiCloseCircleLine"
+    :class="$style.printHidden"
     textual
     @click="removeBudgetGroup(group.id)"
   />
@@ -31,7 +33,7 @@
     />
     <button
       :data-testid="`${testId}-collapse`"
-      :class="$style.toggle"
+      :class="[$style.toggle, $style.printHidden]"
       type="button"
       @click="toggleBudgetGroupCollapse(group.id)"
     >
@@ -52,7 +54,7 @@
     <span>{{ t('feature.budgetPane.average') }}</span>
   </span>
 
-  <template v-if="!budgetGroupBudgetsVisible">
+  <template v-if="!budgetGroupBudgetsVisible && !isPrinting && !isPrintMedia">
     <!-- Skeletons -->
     <span v-for="n of group.budgets.length + 1" :key="n" style="grid-column: 1 / -1" :class="$style.skeleton" />
   </template>
@@ -69,8 +71,15 @@
 
     <!-- Footer -->
     <span />
-    <Button :icon="RiAddCircleLine" textual @click="addBudget(group.id, t('feature.budgetGroup.newBudget'))" />
-    <span style="grid-column: 3 / 16" />
+    <Button
+      :icon="RiAddCircleLine"
+      :class="$style.printHidden"
+      textual
+      @click="addBudget(group.id, t('feature.budgetGroup.newBudget'))"
+    />
+
+    <span :class="$style.footerSpacer" />
+
     <Currency :testId="`${testId}-total`" :class="[$style.meta, $style.bold]" :value="totalAmount" />
     <Currency :testId="`${testId}-average`" :class="[$style.meta, $style.bold]" :value="averageAmount" />
   </template>
@@ -91,8 +100,8 @@ import BudgetGroupBudgets from '@components/feature/budget-pane/BudgetGroupBudge
 import { useDataStore } from '@store/state';
 import { average, sum } from '@utils/array/array.ts';
 import { RiAddCircleLine, RiCloseCircleLine, RiEyeCloseLine, RiEyeLine, RiSkipDownLine } from '@remixicon/vue';
-import { useElementVisibility } from '@vueuse/core';
-import { type Component, computed, useTemplateRef, watch, type DeepReadonly } from 'vue';
+import { useElementVisibility, useEventListener, useMediaQuery } from '@vueuse/core';
+import { type Component, computed, useTemplateRef, watch, type DeepReadonly, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import type { ReorderEvent } from '@components/base/draggable/Draggable.types.ts';
 import type { DraggableStore } from '@components/base/draggable/store.ts';
@@ -128,6 +137,12 @@ const budgetFooter = useTemplateRef('budgetFooter');
 
 const budgetHeaderVisible = useElementVisibility(budgetHeader);
 const budgetFooterVisible = useElementVisibility(budgetFooter);
+
+const isPrintMedia = useMediaQuery('print');
+const isPrinting = ref(false);
+
+useEventListener(window, 'beforeprint', () => (isPrinting.value = true));
+useEventListener(window, 'afterprint', () => (isPrinting.value = false));
 
 const budgetGroupBudgetsVisible = computed(() => budgetHeaderVisible.value || budgetFooterVisible.value);
 
@@ -231,6 +246,11 @@ defineExpose({
       display: flex;
       cursor: pointer;
     }
+
+    @media print {
+      margin: 0;
+      padding: 0;
+    }
   }
 }
 
@@ -248,5 +268,25 @@ defineExpose({
   margin: 3px 0;
   background: var(--grid-background-skeleton);
   border-radius: var(--border-radius-m);
+}
+
+.footerSpacer {
+  grid-column: 3 / 16;
+
+  @media print {
+    grid-column: 3 / 14;
+  }
+}
+
+.printHidden {
+  @media print {
+    display: none;
+  }
+}
+
+.groupName .toggle.printHidden {
+  @media print {
+    display: none;
+  }
 }
 </style>

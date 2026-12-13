@@ -119,11 +119,11 @@
       "endingBalance": "Endsaldo",
       "budgetFor": "Jährliches Budget für {year}",
       "summary": {
-        "title": "Dashboard",
+        "title": "Tabellen",
         "netSavings": "Nettoersparnisse"
       },
       "overview": {
-        "title": "Dashboard",
+        "title": "Diagramme",
         "remainingBalance": "Verbleibendes Netto bis {year}",
         "yearInThePast": "Jahr liegt in der Vergangenheit",
         "yearInTheFuture": "Jahr liegt in der Zukunft",
@@ -195,6 +195,9 @@
     },
     "chartPlaceholder": {
       "placeholder": "Beginnen Sie damit, die Registerkarten für Einnahmen/Ausgaben auszufüllen! :)"
+    },
+    "printButton": {
+      "printAsPdf": "Als PDF drucken"
     },
     "templates": {
       "demo": {

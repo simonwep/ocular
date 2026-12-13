@@ -2,19 +2,21 @@
   <SummaryTable>
     <div :class="$style.table">
       <!-- Header -->
-      <span />
+      <span :class="$style.title">
+        <span :class="$style.text">{{ t('feature.budgetPane.totals') }}</span>
+      </span>
       <span
         v-for="(month, index) of months"
         :key="month"
-        :class="[$style.bold, { [$style.currentMonth]: isCurrentMonth(index) }]"
+        :class="[$style.bold, $style.top, { [$style.currentMonth]: isCurrentMonth(index) }]"
       >
         <span>{{ month }}</span>
       </span>
-      <span :class="$style.bold">{{ t('feature.budgetPane.total') }}</span>
-      <span :class="$style.bold">{{ t('feature.budgetPane.average') }}</span>
+      <span :class="[$style.bold, $style.top]">{{ t('feature.budgetPane.total') }}</span>
+      <span :class="[$style.bold, $style.top, $style.right]">{{ t('feature.budgetPane.average') }}</span>
 
       <!-- Income -->
-      <span :class="[$style.bold, $style.muted]">{{ t('page.income.title') }}</span>
+      <span :class="[$style.bold, $style.top, $style.firstGroup, $style.muted]">{{ t('page.income.title') }}</span>
       <span
         v-for="(amount, index) of income"
         :key="index"
@@ -23,7 +25,7 @@
         {{ n(amount) }}
       </span>
       <span :class="$style.muted">{{ n(sum(income)) }}</span>
-      <span :class="$style.muted">{{ n(average(income)) }}</span>
+      <span :class="[$style.muted, $style.right]">{{ n(average(income)) }}</span>
 
       <!-- Expenses -->
       <span :class="[$style.bold, $style.muted]">{{ t('page.expenses.title') }}</span>
@@ -35,7 +37,7 @@
         {{ n(amount) }}
       </span>
       <span :class="$style.muted">{{ n(sum(expenses)) }}</span>
-      <span :class="$style.muted">{{ n(average(expenses)) }}</span>
+      <span :class="[$style.muted, $style.right]">{{ n(average(expenses)) }}</span>
 
       <!-- Net savings  -->
       <span :class="[$style.bold, $style.muted]">{{ t('page.dashboard.summary.netSavings') }}</span>
@@ -47,14 +49,19 @@
         {{ n(amount) }}
       </span>
       <span :class="$style.muted">{{ n(sum(netSavings)) }}</span>
-      <span :class="$style.muted">{{ n(average(netSavings)) }}</span>
+      <span :class="[$style.muted, $style.right]">{{ n(average(netSavings)) }}</span>
 
       <!-- Ending balance  -->
       <span :class="$style.bold">{{ t('page.dashboard.endingBalance') }}</span>
       <span
         v-for="(amount, index) of endingBalance"
         :key="index"
-        :class="[$style.bold, $style.last, { [$style.current]: isCurrentMonth(index), [$style.overdrawn]: amount < 0 }]"
+        :class="[
+          $style.bold,
+          $style.bottom,
+          $style.last,
+          { [$style.current]: isCurrentMonth(index), [$style.overdrawn]: amount < 0 }
+        ]"
       >
         {{ n(amount) }}
       </span>

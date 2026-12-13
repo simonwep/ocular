@@ -42,6 +42,7 @@
 - ⚙️ Customizable, financial year, start at any month.
 - 🔄 Carry over budgets to the next year.
 - 🧮 Inline expression evaluation.
+- 🧾 Export data as PDF for printing or sharing.
 - ...and much more!
 
 ## Links

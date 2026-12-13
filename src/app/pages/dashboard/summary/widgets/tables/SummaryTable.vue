@@ -1,7 +1,5 @@
 <template>
   <div :class="$style.summaryTable">
-    <h1 v-if="title" :class="$style.title">{{ title }}</h1>
-
     <div :class="$style.table">
       <slot />
     </div>
@@ -35,11 +33,13 @@ defineProps<{
 }
 
 .table {
-  padding: 8px;
-  background: var(--c-dimmed-light);
   border-radius: var(--border-radius-xxl);
   overflow: auto;
 
   --grid-layout: 100px repeat(14, minmax(max-content, auto));
+
+  @media print {
+    overflow: visible;
+  }
 }
 </style>

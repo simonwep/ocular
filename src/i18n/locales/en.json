@@ -119,11 +119,11 @@
       "endingBalance": "Ending Balance",
       "budgetFor": "Annual budget for {year}",
       "summary": {
-        "title": "Dashboard",
+        "title": "Tables",
         "netSavings": "Net Savings"
       },
       "overview": {
-        "title": "Dashboard",
+        "title": "Charts",
         "remainingBalance": "Remaining Balance until {year}",
         "yearInThePast": "Year is in the past",
         "yearInTheFuture": "Year is in the future",
@@ -195,6 +195,9 @@
     },
     "chartPlaceholder": {
       "placeholder": "Start by filling out the income / expenses tabs! :)"
+    },
+    "printButton": {
+      "printAsPdf": "Print as PDF"
     },
     "templates": {
       "demo": {

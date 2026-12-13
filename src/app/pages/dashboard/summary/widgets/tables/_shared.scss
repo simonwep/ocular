@@ -8,6 +8,65 @@
     text-align: right;
     overflow: hidden;
     text-overflow: ellipsis;
+    background: var(--c-dimmed-light);
+    
+    &.firstGroup {
+      border-top-left-radius: var(--border-radius-l);
+    }
+
+    &.top {
+      padding-top: 8px;
+    }
+
+    &.bottom {
+      padding-bottom: 8px;
+    }
+
+    &.left {
+      padding-left: 10px;
+    }
+
+    &.right {
+      padding-right: 10px;
+    }
+  }
+
+  .title {
+    padding:0;
+    display: flex;
+    background: transparent;
+    
+    .text {
+      position: relative;
+      font-size: var(--font-size-s);
+      font-weight: var(--font-weight-xl);
+      flex-shrink: 0;
+      padding: 5px 10px 5px 8px;
+      text-decoration: underline;
+
+      &::before {
+        position: absolute;
+        content: '';
+        right: 0;
+        bottom: 0;
+        width: var(--border-radius-xl);
+        height: var(--border-radius-xl);
+        background: var(--c-dimmed-light);
+        mask: radial-gradient(
+                circle var(--border-radius-xl) at 0 0,
+                transparent 99%,
+                black 100%
+        );
+      }
+    }
+
+    &::after {
+      content: '';
+      background: var(--c-dimmed-light);
+      height: 100%;
+      width: 100%;
+      border-top-left-radius: var(--border-radius-xl);
+    }
   }
 }
 

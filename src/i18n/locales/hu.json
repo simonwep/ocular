@@ -119,11 +119,11 @@
       "endingBalance": "Záróegyenleg",
       "budgetFor": "Költségvetés {year} évre",
       "summary": {
-        "title": "Műszerfal",
+        "title": "Táblázatok",
         "netSavings": "Nettó megtakarítás"
       },
       "overview": {
-        "title": "Műszerfal",
+        "title": "Diagramok",
         "remainingBalance": "Maradék egyenleg {year}-ig",
         "yearInThePast": "Az év a múltban van",
         "yearInTheFuture": "Az év a jövőben van",
@@ -195,6 +195,9 @@
     },
     "chartPlaceholder": {
       "placeholder": "Kezdd a bevételek/kiadások lap kitöltésével! :)"
+    },
+    "printButton": {
+      "printAsPdf": "Nyomtatás PDF-ként"
     },
     "templates": {
       "demo": {

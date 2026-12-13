@@ -94,5 +94,11 @@ onMounted(() => {
   width: 100%;
   height: 100%;
   animation: var(--animation-fade-in-scale) var(--transition-s);
+
+  @media print {
+    height: auto;
+    overflow: visible;
+    animation: none;
+  }
 }
 </style>
