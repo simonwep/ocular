@@ -47,6 +47,11 @@ useScrollShadow(header, content, 'var(--app-scroll-box-shadow)');
   flex-direction: column;
   height: 100%;
   overflow: hidden;
+
+  @media print {
+    height: auto;
+    overflow: visible;
+  }
 }
 
 .header {
@@ -66,12 +71,20 @@ useScrollShadow(header, content, 'var(--app-scroll-box-shadow)');
     font-size: var(--font-size-s);
     font-weight: var(--font-weight-l);
   }
+
+  @media print {
+    padding: 12px 16px 8px;
+  }
 }
 
 .content {
   overflow: auto;
   flex-grow: 1;
   padding: 0 10px 0;
+
+  @media print {
+    overflow: visible;
+  }
 }
 
 @include globals.onMobileDevices {

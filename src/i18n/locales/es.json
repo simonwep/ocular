@@ -119,11 +119,11 @@
       "endingBalance": "Saldo final",
       "budgetFor": "Presupuesto anual para {year}",
       "summary": {
-        "title": "Panel de control",
+        "title": "Tablas",
         "netSavings": "Ahorros netos"
       },
       "overview": {
-        "title": "Panel de control",
+        "title": "Gráficos",
         "remainingBalance": "Saldo restante hasta {year}",
         "yearInThePast": "El año está en el pasado",
         "yearInTheFuture": "El año está en el futuro",
@@ -195,6 +195,9 @@
     },
     "chartPlaceholder": {
       "placeholder": "¡Empieza llenando las pestañas de ingresos/gastos! :)"
+    },
+    "printButton": {
+      "printAsPdf": "Imprimir como PDF"
     },
     "templates": {
       "demo": {

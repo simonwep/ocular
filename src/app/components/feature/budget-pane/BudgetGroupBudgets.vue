@@ -5,6 +5,7 @@
     <Draggable
       :id="budget.id"
       :testId="`${testId}-budget-${index}-dragger`"
+      :class="$style.printHidden"
       :target="['budget-group']"
       name="budget-group"
       :text="buildDraggableText"
@@ -17,6 +18,7 @@
       :disabled="!allowDelete"
       :testId="`${testId}-delete-${index}`"
       :icon="RiCloseCircleLine"
+      :class="$style.printHidden"
       textual
       @click="removeBudget(budget.id)"
     />
@@ -138,6 +140,10 @@ defineExpose({
   font-size: var(--input-field-font-size);
   font-weight: var(--font-weight-m);
 
+  @media print {
+    height: 20px;
+  }
+
   .input {
     margin-bottom: 1px;
   }
@@ -179,5 +185,11 @@ defineExpose({
   margin-top: -1px;
   margin-bottom: -1px;
   z-index: 1;
+}
+
+.printHidden {
+  @media print {
+    display: none;
+  }
 }
 </style>

@@ -33,6 +33,10 @@ const amount = computed(() => total.value.reduce((a, b) => a + b, 0));
   width: 100px;
   height: 100%;
   cursor: default;
+
+  @media print {
+    display: none;
+  }
 }
 
 .header {

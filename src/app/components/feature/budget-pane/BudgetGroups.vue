@@ -1,9 +1,7 @@
 <template>
   <div :class="$style.budgetGroups">
     <!-- Header -->
-    <span :class="$style.month" />
-    <span :class="$style.month" />
-    <span :class="$style.month" />
+    <span v-for="n of 3" :key="n" :class="[$style.month, $style.printHidden]" />
 
     <!-- Months -->
     <span
@@ -32,6 +30,7 @@
       :color="allowDelete ? 'danger' : 'success'"
       :icon="allowDelete ? RiLockUnlockLine : RiLockLine"
       testId="toggle-allow-delete"
+      :class="$style.printHidden"
       textual
       @click="allowDelete = !allowDelete"
     />
@@ -64,7 +63,7 @@
     <span />
     <Button
       testId="add-budget-group"
-      :class="$style.addGroupBtn"
+      :class="[$style.addGroupBtn, $style.printHidden]"
       size="s"
       :icon="RiAddCircleLine"
       :text="t('feature.budgetPane.addGroup')"
@@ -131,6 +130,10 @@ const totals = computed(() => {
   grid-template: auto / max-content max-content max-content repeat(12, 1fr) max-content max-content;
   align-items: center;
   padding-bottom: 20px;
+
+  @media print {
+    grid-template: auto / max-content repeat(12, 1fr) max-content max-content;
+  }
 }
 
 .sum {
@@ -197,5 +200,11 @@ const totals = computed(() => {
 .addGroupBtn {
   margin-top: 20px;
   grid-area: auto / 2 / auto / 4;
+}
+
+.printHidden {
+  @media print {
+    display: none;
+  }
 }
 </style>

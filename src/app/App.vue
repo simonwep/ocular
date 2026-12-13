@@ -112,6 +112,12 @@ onMounted(() => {
   width: 100%;
   height: 100%;
   filter: drop-shadow(var(--app-drop-shadow));
+
+  @media print {
+    display: block;
+    height: auto;
+    filter: none;
+  }
 }
 
 .app {
@@ -140,6 +146,23 @@ onMounted(() => {
     max-width: 100%;
     max-height: 100%;
   }
+
+  @media print {
+    width: 100%;
+    height: auto;
+    max-width: none;
+    max-height: none;
+    overflow: visible;
+
+    &.maximized {
+      max-width: none;
+      max-height: none;
+    }
+
+    .expandButton {
+      display: none;
+    }
+  }
 }
 
 .expandButton {
@@ -152,6 +175,10 @@ onMounted(() => {
 .snowFlakes {
   position: fixed;
   inset: 0 0 0 0;
+
+  @media print {
+    display: none;
+  }
 }
 
 .root {

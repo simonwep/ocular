@@ -40,6 +40,8 @@ export const vTooltip: Directive<HTMLElement, undefined | string | TooltipConfig
     tooltip.style.setProperty('position-anchor', anchorId);
     tooltip.style.setProperty('position-area', position ?? 'top');
 
+    el.setAttribute('aria-label', tooltip.textContent);
+
     tooltip.addEventListener('transitionend', () => {
       if (!tooltip.classList.contains(styles.show)) {
         tooltip.remove();
@@ -95,6 +97,7 @@ export const vTooltip: Directive<HTMLElement, undefined | string | TooltipConfig
     if (tooltip) {
       tooltip.element.textContent = unref(text)?.trim() ?? '';
       tooltip.element.style.setProperty('position-anchor', position ?? 'top');
+      el.setAttribute('aria-label', tooltip.element.textContent);
     }
   },
   unmounted: (el) => {

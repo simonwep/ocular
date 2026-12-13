@@ -99,6 +99,12 @@ const buttons = computed((): FrameButton[] => [
   height: 100%;
   width: 100%;
   background: var(--app-background);
+
+  @media print {
+    clip-path: none !important;
+    height: auto;
+    overflow: visible;
+  }
 }
 
 .panes {
@@ -107,6 +113,11 @@ const buttons = computed((): FrameButton[] => [
   overflow: hidden;
   height: 100%;
   width: 100%;
+
+  @media print {
+    height: auto;
+    overflow: visible;
+  }
 }
 
 .buttons {
@@ -141,6 +152,10 @@ const buttons = computed((): FrameButton[] => [
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+  }
+
+  @media print {
+    display: none;
   }
 }
 

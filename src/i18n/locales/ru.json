@@ -119,11 +119,11 @@
       "endingBalance": "Остаток на конец года",
       "budgetFor": "Годовой бюджет за {year}",
       "summary": {
-        "title": "Дашборд",
+        "title": "Таблицы",
         "netSavings": "Чистые сбережения"
       },
       "overview": {
-        "title": "Дашборд",
+        "title": "Диаграммы",
         "remainingBalance": "Остаток до {year}",
         "yearInThePast": "Год в прошлом",
         "yearInTheFuture": "Год в будущем",
@@ -195,6 +195,9 @@
     },
     "chartPlaceholder": {
       "placeholder": "Начните с заполнения вкладок доходов / расходов! :)"
+    },
+    "printButton": {
+      "printAsPdf": "Печать в PDF"
     },
     "templates": {
       "demo": {

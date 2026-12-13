@@ -84,6 +84,10 @@ const { t } = useI18n();
   transition: background-color var(--input-field-transition);
   box-shadow: inset 0 0 0 1px transparent;
 
+  @media print {
+    height: 20px;
+  }
+
   &.firstRow {
     border-top: 1px solid var(--grid-border-color);
   }

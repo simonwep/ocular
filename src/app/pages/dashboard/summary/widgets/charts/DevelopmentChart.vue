@@ -59,5 +59,9 @@ const data = computed((): LineChartConfig => {
 <style lang="scss" module>
 .developmentChart {
   display: flex;
+
+  @media print {
+    display: none;
+  }
 }
 </style>

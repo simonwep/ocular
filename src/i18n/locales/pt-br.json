@@ -119,11 +119,11 @@
       "endingBalance": "Balanço Final",
       "budgetFor": "Orçamento anual para {year}",
       "summary": {
-        "title": "Painel",
+        "title": "Tabelas",
         "netSavings": "Receita líquida"
       },
       "overview": {
-        "title": "Painel",
+        "title": "Gráficos",
         "remainingBalance": "Balanço restante para {year}",
         "yearInThePast": "Ano anterior",
         "yearInTheFuture": "Ano seguinte",
@@ -195,6 +195,9 @@
     },
     "chartPlaceholder": {
       "placeholder": "Comece preenchendo as abas de Receita / Despesas! :)"
+    },
+    "printButton": {
+      "printAsPdf": "Imprimir como PDF"
     },
     "templates": {
       "demo": {

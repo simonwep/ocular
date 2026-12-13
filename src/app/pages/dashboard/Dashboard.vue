@@ -14,6 +14,7 @@
       </template>
       <template v-else>
         <UndoButton />
+        <PrintButton v-if="route.name === 'dashboard.summary'" />
         <YearToggle keyPath="page.dashboard.budgetFor" />
       </template>
     </template>
@@ -76,6 +77,7 @@
 <script lang="ts" setup>
 import Link from '@components/base/link/Link.vue';
 import Pane from '@components/feature/pane/Pane.vue';
+import PrintButton from '@components/feature/print-button/PrintButton.vue';
 import UndoButton from '@components/feature/undo-button/UndoButton.vue';
 import YearToggle from '@components/feature/year-toggle/YearToggle.vue';
 import ComponentTransition from '@components/misc/component-transition/ComponentTransition.vue';
@@ -109,6 +111,10 @@ const appSize = useAppSize();
     width: 1px;
     height: 80%;
     background-color: var(--app-border);
+  }
+
+  @media print {
+    display: none;
   }
 }
 

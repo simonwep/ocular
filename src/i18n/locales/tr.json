@@ -119,11 +119,11 @@
       "endingBalance": "Bitiş Bakiyesi",
       "budgetFor": "{year} için yıllık bütçe",
       "summary": {
-        "title": "Gösterge Paneli",
+        "title": "Tablolar",
         "netSavings": "Net Tasarruflar"
       },
       "overview": {
-        "title": "Gösterge Paneli",
+        "title": "Grafikler",
         "remainingBalance": "{year} tarihine kadar Kalan Bakiye",
         "yearInThePast": "Yıl geçmişte",
         "yearInTheFuture": "Yıl gelecekte",
@@ -195,6 +195,9 @@
     },
     "chartPlaceholder": {
       "placeholder": "Gelir/gider sekmelerini doldurarak başlayın! :)"
+    },
+    "printButton": {
+      "printAsPdf": "PDF olarak yazdır"
     },
     "templates": {
       "demo": {

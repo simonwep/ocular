@@ -119,11 +119,11 @@
       "endingBalance": "Stan końcowy",
       "budgetFor": "Roczny budżet za {year}",
       "summary": {
-        "title": "Panel",
+        "title": "Tabele",
         "netSavings": "Oszczędności netto"
       },
       "overview": {
-        "title": "Panel",
+        "title": "Wykresy",
         "remainingBalance": "Pozostały stan do {year}",
         "yearInThePast": "Rok jest w przeszłości",
         "yearInTheFuture": "Rok jest w przyszłości",
@@ -195,6 +195,9 @@
     },
     "chartPlaceholder": {
       "placeholder": "Zacznij od uzupełnienia zakładek dochody / wydatki! :)"
+    },
+    "printButton": {
+      "printAsPdf": "Drukuj jako PDF"
     },
     "templates": {
       "demo": {

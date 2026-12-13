@@ -119,11 +119,11 @@
       "endingBalance": "期末残高",
       "budgetFor": "{year}年の年間予算",
       "summary": {
-        "title": "ダッシュボード",
+        "title": "表",
         "netSavings": "純貯蓄"
       },
       "overview": {
-        "title": "ダッシュボード",
+        "title": "グラフ",
         "remainingBalance": "{year}年までの残高",
         "yearInThePast": "過去の年",
         "yearInTheFuture": "将来の年",
@@ -195,6 +195,9 @@
     },
     "chartPlaceholder": {
       "placeholder": "収入／支出タブを入力してはじめましょう！ :)"
+    },
+    "printButton": {
+      "printAsPdf": "PDFとして印刷"
     },
     "templates": {
       "demo": {

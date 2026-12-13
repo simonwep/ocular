@@ -119,11 +119,11 @@
       "endingBalance": "Solde final",
       "budgetFor": "Budget annuel pour {year}",
       "summary": {
-        "title": "Tableau de bord",
+        "title": "Tableaux",
         "netSavings": "Économies nettes"
       },
       "overview": {
-        "title": "Tableau de bord",
+        "title": "Graphiques",
         "remainingBalance": "Solde restant jusqu'à {year}",
         "yearInThePast": "L'année est dans le passé",
         "yearInTheFuture": "L'année est dans le futur",
@@ -195,6 +195,9 @@
     },
     "chartPlaceholder": {
       "placeholder": "Commencez par remplir les onglets revenus / dépenses! :)"
+    },
+    "printButton": {
+      "printAsPdf": "Imprimer en PDF"
     },
     "templates": {
       "demo": {
