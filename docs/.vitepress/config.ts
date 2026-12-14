@@ -85,7 +85,7 @@ export default defineConfig({
           },
           {
             text: 'Live Demo',
-            link: 'https://ocularbudget.org/demo#demo'
+            link: 'https://ocularbudget.org/demo/index.html#demo'
           },
           {
             text: 'GitHub',

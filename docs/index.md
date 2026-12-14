@@ -11,7 +11,7 @@ hero:
   actions:
     - theme: brand
       text: Live Demo ✨
-      link: https://ocularbudget.org/demo#demo
+      link: https://ocularbudget.org/demo/index.html#demo
     - theme: alt
       text: Quickstart
       link: pages/quickstart
