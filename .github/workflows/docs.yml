@@ -46,11 +46,11 @@ jobs:
           mv docs/.vitepress/dist/* pages/
           mv dist/* pages/demo
 
-      - name: Upload pages artifact
-        uses: actions/upload-pages-artifact@v5.0.0
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v6.3.2
         with:
-          name: github-pages
-          path: pages
+          aws-region: 'eu-central-1'
+          role-to-assume: arn:aws:iam::864819670516:role/deploy_cloudfront_simonwep_ocular
 
-      - name: Deploy to GitHub Pages
-        uses: actions/deploy-pages@v5.0.1
+      - name: Deploy to AWS
+        run: aws s3 sync --delete ./pages s3://pages.reinisch.io/ocularbudget.org/
