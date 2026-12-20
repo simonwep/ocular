@@ -32,7 +32,7 @@
         "export": "Exportovat jako .json soubor"
       },
       "import": {
-        "import": "Import ze .json souboru",
+        "import": "Importovat data",
         "what": {
           "google": "Soubor ročního rozpočtu v Google tabulkách",
           "ocular": "Dříve exportovaný soubor",

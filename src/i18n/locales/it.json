@@ -32,7 +32,7 @@
         "export": "Esporta come file json"
       },
       "import": {
-        "import": "Importa da file json",
+        "import": "Importa i dati",
         "what": {
           "google": "Budget annuale da Fogli Google",
           "ocular": "Un file precedentemente esportato",

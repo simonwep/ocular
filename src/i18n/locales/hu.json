@@ -32,7 +32,7 @@
         "export": "Exportálás json fájlként"
       },
       "import": {
-        "import": "Importálás json fájlból",
+        "import": "Adatok importálása",
         "what": {
           "google": "Google-Sheets éves költségvetési fájl",
           "ocular": "Egy korábban exportált fájl",

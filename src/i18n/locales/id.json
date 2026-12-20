@@ -32,7 +32,7 @@
         "export": "Ekspor sebagai berkas json"
       },
       "import": {
-        "import": "Impor dari berkas json",
+        "import": "Impor data",
         "what": {
           "google": "Google-Sheets berkas anggaran tahunan",
           "ocular": "Berkas yang di ekspor sebelumnya",

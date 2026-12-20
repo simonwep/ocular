@@ -32,7 +32,7 @@
         "export": "Json dosyası olarak dışa aktar"
       },
       "import": {
-        "import": "Json dosyasından içe aktar",
+        "import": "Verileri içe aktar",
         "what": {
           "google": "Google E-Tablolar yıllık bütçe dosyası",
           "ocular": "Daha önce dışa aktarılmış bir dosya",

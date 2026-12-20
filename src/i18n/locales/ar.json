@@ -32,7 +32,7 @@
         "export": "تصدير كملف json"
       },
       "import": {
-        "import": "استيراد من ملف json",
+        "import": "استيراد البيانات",
         "what": {
           "google": "ملف الميزانية السنوية من Google Sheets",
           "ocular": "ملف تم تصديره سابقًا",
