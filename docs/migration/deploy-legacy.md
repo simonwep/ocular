@@ -1,4 +1,6 @@
 ---
+title: "Legacy Ocular v1 Deployment – Archived Docker Instructions"
+description: Reference the old multi-container Docker setup for Ocular v1, or find the supported v2 deployment and migration instructions.
 outline: deep
 ---
 
@@ -6,7 +8,7 @@ outline: deep
 
 > [!WARNING]
 > This deployment is considered legacy and is no longer supported as of v2.
-> Go to the [new deployment guide](./deploy.md) for the latest recommended setup (it's much easier!)
+> Go to the [new deployment guide](../installation/deploy.md) for the latest recommended setup (it's much easier!)
 >
 > All source-code for the old deployment can be found under [github.com/simonwep/ocular-docker](https://github.com/simonwep/ocular-docker).
 
@@ -27,7 +29,7 @@ bash <(curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/si
 To deploy it via docker compose manually, follow these steps:
 
 1. Download the [latest release](https://github.com/simonwep/ocular-docker/releases/latest) of [ocular-docker](https://github.com/simonwep/ocular-docker) and extract it. Do not clone the repository!
-2. Copy the `.env.example` to `.env`, if your app is only used locally make sure to set `GENESIS_JWT_COOKIE_ALLOW_HTTP` to `true` if you want to use it without https, for example in an isolated network.
+2. Copy the `.env.example` to `.env`. If your app is only used locally, make sure to set `GENESIS_JWT_COOKIE_ALLOW_HTTP` to `true` if you want to use it without https, for example in an isolated network.
 3. Run `./gen-passwords.sh` to generate secrets and an initial admin user with a random, secure password. You can use this admin to create other users.
 4. Run `docker compose up -d`.
 5. Ocular should be accessible under `http://localhost:3030` in your browser 🚀
@@ -47,7 +49,7 @@ To migrate to a newer version, follow these steps:
 1. Stop all containers with `docker compose down`.
 2. Backup the `./data` folder and your `.env` file.
 3. Download the [latest release](https://github.com/simonwep/ocular-docker/releases/latest) and extract it.
-4. Copy your old `./data` folder and `.env` to the new directory, compare the `.env.example` with your `.env` and copy default values if needed.
+4. Copy your old `./data` folder and `.env` to the new directory. Compare the `.env.example` with your `.env` and copy default values if needed.
 5. Run `docker compose up -d`.
 
 ## Admin controls

@@ -1,5 +1,6 @@
 import { chromium } from '@playwright/test';
-import { writeFile, rm, mkdir } from 'fs/promises';
+import sharp from 'sharp';
+import { mkdir } from 'fs/promises';
 import { cpus } from 'os';
 import { resolve } from 'path';
 import type { BrowserContext, BrowserContextOptions, Page } from '@playwright/test';
@@ -19,18 +20,27 @@ const url = 'http://localhost:3000/#demo';
 
 const config: Config[] = [
   {
-    name: 'Dashboard'
+    name: 'ocular-budget-dashboard',
+    beforeScreenshot: async (page) => {
+      await page.locator('svg text').filter({ hasText: 'Groceries' }).first().waitFor();
+    }
   },
   {
-    name: 'Dashboard Yearly Overview',
-    beforeScreenshot: (page) => page.getByTestId('view-summary').click()
+    name: 'ocular-yearly-budget-overview',
+    beforeScreenshot: async (page) => {
+      await page.getByTestId('view-summary').click();
+      await page.locator('svg text').filter({ hasText: 'Ending Balance' }).first().waitFor();
+    }
   },
   {
-    name: 'All-time Overview',
-    beforeScreenshot: (page) => page.getByTestId('view-all-time').click()
+    name: 'ocular-all-time-budget-overview',
+    beforeScreenshot: async (page) => {
+      await page.getByTestId('view-all-time').click();
+      await page.locator('svg text').filter({ hasText: 'Income Trend' }).first().waitFor();
+    }
   },
   {
-    name: 'Demo expenses',
+    name: 'ocular-annual-budget-planner',
     beforeScreenshot: async (page) => {
       await page.getByTestId('navigation-expenses').click();
       await page.getByTestId('group-0-collapse').click();
@@ -43,7 +53,8 @@ const config: Config[] = [
   }
 ];
 
-await rm(screenshots, { recursive: true }).catch(() => {});
+const jobs = config.flatMap((options) => (['dark', 'light'] as const).map((theme) => ({ options, theme })));
+
 await mkdir(screenshots, { recursive: true });
 
 const browser = await chromium.launch();
@@ -52,18 +63,17 @@ let idx = 0;
 const worker = async () => {
   for (;;) {
     const index = idx++;
-    if (index >= config.length) return;
+    if (index >= jobs.length) return;
 
-    const options = config[index];
+    const { options, theme } = jobs[index];
     const context = await browser.newContext({
       screen: screenSize,
-      colorScheme: 'dark',
       reducedMotion: 'reduce',
       storageState: {
         cookies: [],
         origins: [
           {
-            origin: url,
+            origin: new URL(url).origin,
             localStorage: [
               {
                 name: 'status-bar/demo-version-dismissed',
@@ -73,7 +83,8 @@ const worker = async () => {
           }
         ]
       },
-      ...options.contextOptions
+      ...options.contextOptions,
+      colorScheme: theme
     });
 
     await options.beforePageSetup?.(context);
@@ -84,7 +95,6 @@ const worker = async () => {
     // Setup page
     await options.beforePageLoad?.(page);
     await page.goto(url);
-    await page.waitForLoadState('networkidle');
     await page.addStyleTag({
       content: `html, body, #app { background: transparent !important; }`
     });
@@ -92,15 +102,26 @@ const worker = async () => {
     // Take screenshot
     await options.beforeScreenshot?.(page);
     await page.waitForTimeout(250); // Wait for page changes
-    const path = resolve(screenshots, `${options.name}.png`);
-    const buffer = await page.screenshot({ fullPage: true, omitBackground: true });
-    await writeFile(path, buffer);
-    await page.close();
+    const png = await page.screenshot({
+      fullPage: true,
+      omitBackground: true,
+      animations: 'disabled'
+    });
 
-    // eslint-disable-next-line no-console
-    console.log(`Captured screenshot: ${path}`);
+    const stem = `${options.name}${theme === 'light' ? '-light' : ''}`;
+    for (const width of [screenSize.width, screenSize.width / 2]) {
+      const path = resolve(screenshots, `${stem}${width === screenSize.width ? '' : `-${width}`}.webp`);
+      await sharp(png).resize({ width }).webp({ quality: 90 }).trim().toFile(path);
+
+      // eslint-disable-next-line no-console
+      console.log(`Captured screenshot: ${path}`);
+    }
+    await context.close();
   }
 };
 
-await Promise.all(Array.from({ length: concurrency }, worker));
-await browser.close();
+try {
+  await Promise.all(Array.from({ length: Math.min(concurrency, jobs.length) }, worker));
+} finally {
+  await browser.close();
+}

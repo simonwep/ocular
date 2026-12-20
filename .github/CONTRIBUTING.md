@@ -56,4 +56,3 @@ To add support for a new language, you need to do the following:
 
 If you want to add a new feature, make sure to [create an issue](https://github.com/simonwep/ocular/issues/new/choose) first to discuss it, so we can make sure it fits the project's scope.
 I appreciate every contribution, but I want to keep the project focused on its main goal.
-``

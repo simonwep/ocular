@@ -1,2 +1,3 @@
 user-agent: *
 disallow:
+sitemap: https://ocularbudget.org/sitemap.xml

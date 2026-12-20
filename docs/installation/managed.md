@@ -1,10 +1,15 @@
 ---
+title: "Managed Ocular Hosting – Alternatives to Self-Hosting"
+description: Compare managed Ocular hosting with running Docker yourself, and check what providers charge and cover before subscribing.
 outline: deep
 ---
 
 # Managed Deployment
 
-Ocular will always be available as a self-hosted solution, but if you don't want to worry about hosting and maintaining your own instance, there are also managed deployment options available.
+The [self-hosted Ocular application](./deploy.md) is free.
+Managed hosting runs the same application on a provider's infrastructure and may charge for compute, storage, and maintenance.
+Check current prices, backup and restore options, update policies, and where providers store your data before signing up.
+Provider terms govern the hosting, not Ocular's MIT license.
 
 However, little of the revenue is usually passed down to the actual developer.
 So please consider [supporting me](https://github.com/sponsors/simonwep) directly if you like it ❤️
