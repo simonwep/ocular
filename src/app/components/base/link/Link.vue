@@ -89,7 +89,9 @@ const classes = computed(() => [
 ]);
 
 const randomShape = shapes[Math.floor(Math.random() * shapes.length)];
-const randomClipPath = computed(() => `path('${scaleSvgPath(randomShape, 30, elementSize.width.value)}')`);
+const randomClipPath = computed(() =>
+  elementSize.width.value ? `path('${scaleSvgPath(randomShape, 30, elementSize.width.value)}')` : 'none'
+);
 </script>
 
 <style lang="scss" module>

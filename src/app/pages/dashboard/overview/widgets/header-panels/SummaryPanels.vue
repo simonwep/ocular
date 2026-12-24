@@ -174,7 +174,7 @@ const remainingBalancePercentage = computed(() =>
 
   @for $i from 1 through 4 {
     > *:nth-child(#{$i}) {
-      animation-delay: calc(var(--transition-s) * #{math.div($i, 4)});
+      animation-delay: calc(var(--transition-s) * #{$i} / var(--panels));
     }
   }
 }

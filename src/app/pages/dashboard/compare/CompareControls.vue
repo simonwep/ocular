@@ -1,18 +1,20 @@
 <template>
   <div :class="[$style.compareControls, { [$style.minified]: minified }, classes]">
-    <Select
-      v-model="modelValue[0]"
-      :class="$style.select"
-      :options="firstOptions"
-      :label="t('page.dashboard.compare.compareThisYear')"
-    />
-    <Button :class="$style.switch" :icon="RiArrowLeftRightLine" @click="switchYears" />
-    <Select
-      v-model="modelValue[1]"
-      :class="$style.select"
-      :options="secondOptions"
-      :label="t('page.dashboard.compare.againstThisYear')"
-    />
+    <div :class="$style.controls">
+      <Select
+        v-model="modelValue[0]"
+        :class="$style.select"
+        :options="firstOptions"
+        :label="t('page.dashboard.compare.compareThisYear')"
+      />
+      <Button :class="$style.switch" :icon="RiArrowLeftRightLine" @click="switchYears" />
+      <Select
+        v-model="modelValue[1]"
+        :class="$style.select"
+        :options="secondOptions"
+        :label="t('page.dashboard.compare.againstThisYear')"
+      />
+    </div>
 
     <Button
       :tooltip="t('page.dashboard.compare.toggleControls')"
@@ -21,11 +23,9 @@
       @click="minified = !minified"
     />
 
-    <ComponentTransition>
-      <div v-if="minified" :class="$style.placeholder">
-        <p>{{ t('page.dashboard.compare.comparingYearWithYear', { a: modelValue[0], b: modelValue[1] }) }}</p>
-      </div>
-    </ComponentTransition>
+    <div :class="$style.placeholder">
+      <p>{{ t('page.dashboard.compare.comparingYearWithYear', { a: modelValue[0], b: modelValue[1] }) }}</p>
+    </div>
   </div>
 </template>
 
@@ -72,15 +72,13 @@ const switchYears = () => {
 
 <style lang="scss" module>
 .compareControls {
-  position: relative;
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto;
   background: var(--dialog-background);
-  align-items: flex-end;
   padding: 8px 16px;
   border-radius: var(--border-radius-m);
   transition: all var(--transition-s);
   height: min-content;
-  gap: 6px;
 
   &.minified {
     height: 36px;
@@ -92,14 +90,17 @@ const switchYears = () => {
     }
   }
 
-  .select {
-    min-width: 100px;
+  .controls {
+    grid-column: 0 / 1;
+    grid-row: 0 / 0;
+    display: flex;
     transition: opacity var(--transition-s);
-  }
+    align-items: flex-end;
+    gap: 6px;
 
-  .switch {
-    margin-bottom: 4px;
-    transition: opacity var(--transition-s);
+    .switch {
+      margin-bottom: 4px;
+    }
   }
 }
 
@@ -109,12 +110,13 @@ const switchYears = () => {
 }
 
 .placeholder {
-  position: absolute;
-  inset: 0;
+  grid-column: 0 / 1;
+  grid-row: 0 / 1;
   display: flex;
   align-items: center;
   justify-content: center;
   pointer-events: none;
+  background: red;
 
   > p {
     font-size: var(--font-size-xs);

@@ -2,8 +2,9 @@
   <div :class="$style.allTime">
     <div :class="$style.cards">
       <div
-        v-for="card of cards"
+        v-for="(card, index) of cards"
         :key="card.title"
+        :style="{ animationDelay: `calc(var(--transition-s) * ${index} / ${cards.length})` }"
         :class="[
           $style.card,
           card.hoverEffect ? $style[card.hoverEffect] : undefined,
@@ -160,6 +161,8 @@ const cards = computed((): Card[] => {
   background: var(--c-dimmed-light);
   border-radius: var(--border-radius-xxl);
   overflow: hidden;
+  opacity: 0;
+  animation: var(--animation-fade-in-right) var(--transition-m) forwards;
 
   .content {
     display: flex;
