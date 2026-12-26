@@ -53,7 +53,7 @@ features:
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 15.6315L20.9679 10.8838L20.0321 9.11619L12 13.3685L3.9679 9.11619L3.03212 10.8838L12 15.6315Z"></path></svg>
 </a>
 
-<div class="ocular-home">
+<main class="ocular-home">
 
 ## Plan your yearly budget, month by month
 
@@ -104,7 +104,7 @@ These docs are in English.
 
 [Get started with Docker](./installation/deploy.md) · [Explore GitHub](https://github.com/simonwep/ocular) · [Latest release](https://github.com/simonwep/ocular/releases/latest)
 
-</div>
+</main>
 
 <style scoped>
 .scroll-cue {

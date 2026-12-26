@@ -1,0 +1,17 @@
+{
+  "specVersion": "1.0",
+  "host": "ocularbudget.org",
+  "entries": [
+    {
+      "identifier": "urn:air:ocularbudget.org:ocular",
+      "displayName": "Ocular",
+      "type": "text/html",
+      "url": "https://ocularbudget.org/",
+      "description": "A free, open-source, self-hosted annual budget planner.",
+      "representativeQueries": [
+        "How can I plan my household budget month by month?",
+        "What self-hosted budgeting software can help me plan yearly income and expenses?"
+      ]
+    }
+  ]
+}
