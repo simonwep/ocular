@@ -88,9 +88,9 @@ services:
 And a corresponding `.env` file:
 
 ```dotenv
-# JWT secret known only to your token generator
-# You can use `openssl rand -base64 48` for this.
-GENESIS_JWT_SECRET=insert-a-very-long-random-string-here
+# Generate a secret with `openssl rand -base64 48` and paste its output here.
+# This must be a string of at least 32 characters.
+GENESIS_JWT_SECRET=
 
 # JWT expiration in minutes
 GENESIS_JWT_TOKEN_EXPIRATION=60
@@ -101,9 +101,9 @@ GENESIS_JWT_TOKEN_EXPIRATION=60
 GENESIS_CREATE_USERS=my-admin-username!:my-very-secure-password
 ```
 
-- `GENESIS_JWT_SECRET` should be random and stable across restarts.
+- `GENESIS_JWT_SECRET` should be random and stable across restarts, changing it will log out all users.
 - `GENESIS_JWT_TOKEN_EXPIRATION` sets session lifetime in minutes.
-- `GENESIS_CREATE_USERS` bootstraps the accounts you specify; after setup, admins can add and manage users in the app.
+- `GENESIS_CREATE_USERS` bootstraps the accounts you specify, after setup admins can add and manage users in the app.
 
 Run `docker compose up -d`, then log in at `http://localhost:3030`.
 After editing environment variables, run `docker compose up -d` again to apply them, `docker compose restart` alone does not reload the configuration.

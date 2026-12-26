@@ -41,7 +41,7 @@ var Config = func() AppConfig {
 	config := AppConfig{
 		DbPath:             resolvePath(env("GENESIS_DB_PATH")),
 		BaseUrl:            env("GENESIS_BASE_URL"),
-		JWTSecret:          []byte(env("GENESIS_JWT_SECRET")),
+		JWTSecret:          parseJwtSecret(env("GENESIS_JWT_SECRET")),
 		JWTExpiration:      time.Duration(parseInt(env("GENESIS_JWT_TOKEN_EXPIRATION"))) * time.Minute,
 		JWTCookieAllowHTTP: env("GENESIS_JWT_COOKIE_ALLOW_HTTP") == "true",
 		AppBuildVersion:    Version,
@@ -58,12 +58,20 @@ var Config = func() AppConfig {
 		LoginLockDurations: parseDurations(env("GENESIS_LOGIN_LOCKOUT_DURATIONS")),
 	}
 
-	if len(config.JWTSecret) == 0 {
-		Logger.Error("GENESIS_JWT_SECRET must be set")
-	}
-
 	return config
 }()
+
+func parseJwtSecret(raw string) []byte {
+	if len(raw) == 0 || len(raw) < 32 {
+		Logger.Fatal("GENESIS_JWT_SECRET must be set to a random string of at least 32 characters")
+	}
+
+	if raw == "insert-a-very-long-random-string-here" {
+		Logger.Fatal("GENESIS_JWT_SECRET is still the documentation placeholder; set a random secret")
+	}
+
+	return []byte(raw)
+}
 
 func parseInitialUserList(raw string) []User {
 	list := make([]User, 0)
