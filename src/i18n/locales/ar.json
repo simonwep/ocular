@@ -174,7 +174,8 @@
       "retryingPleaseWait": "جارٍ إعادة المحاولة، يرجى الانتظار...",
       "retrySynchronization": "إعادة محاولة المزامنة",
       "noBackendAttached": "لم يتم إعداد خادم خلفي، التطبيق يعمل في الوضع التجريبي. لن يتم حفظ البيانات.",
-      "newVersionAvailable": "يتوفر إصدار جديد!",
+      "newVersionAvailable": "يتوفر إصدار جديد من Ocular.",
+      "goToDocumentation": "انتقل إلى الوثائق",
       "dismiss": "تجاهل",
       "newVersionRequired": "يلزم إصدار جديد لمواصلة استخدام التطبيق. يرجى تحديث الصفحة للترقية."
     },

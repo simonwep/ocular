@@ -1,7 +1,7 @@
 import { createClient } from '@store/genesis/genesis.sdk.ts';
 import { createBroadcastChannel } from '@utils/broadcast/broadcast.ts';
 import { createLogger } from '@utils/logger/logger.ts';
-import { createGlobalState, useLocalStorage, watchDebounced, watchImmediate } from '@vueuse/core';
+import { computedAsync, createGlobalState, useLocalStorage, watchDebounced, watchImmediate } from '@vueuse/core';
 import { applyPatch } from 'rfc6902';
 import { computed, reactive, readonly, ref, shallowReactive, shallowRef, watch } from 'vue';
 import type { GenesisJsonPatchOperation, GenesisUser } from '@store/genesis/genesis.sdk.ts';
@@ -54,7 +54,17 @@ export const useStorage = createGlobalState(() => {
     }
   });
 
+  const version = computedAsync(async () => {
+    if (!globalUser.value) return;
+
+    const { data, error } = await store.getVersion();
+    if (error) logger.error('Failed to fetch release metadata', error);
+
+    return data;
+  }, undefined);
+
   const logout = () => {
+    version.value = undefined;
     globalUser.value = undefined;
     void store.logout();
   };
@@ -286,6 +296,8 @@ export const useStorage = createGlobalState(() => {
   return {
     status,
     user: readonly(globalUser),
+    version: readonly(version),
+    getVersion: store.getVersion,
     getAllUsers: store.getAllUsers,
     deleteUser: store.deleteUser,
     createUser: store.createUser,

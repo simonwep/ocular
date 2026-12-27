@@ -174,7 +174,8 @@
       "retryingPleaseWait": "Tekrar deniyor, lütfen bekleyin...",
       "retrySynchronization": "Senkronizasyonu yeniden dene",
       "noBackendAttached": "Backend yapılandırılmadı, demo modunda çalışıyor. Veriler kaydedilmeyecek.",
-      "newVersionAvailable": "Yeni bir sürüm mevcut!",
+      "newVersionAvailable": "Ocular'ın yeni bir sürümü mevcut.",
+      "goToDocumentation": "Belgelere git",
       "dismiss": "Kapat",
       "newVersionRequired": "Uygulamayı kullanmaya devam etmek için yeni bir sürüm gereklidir. Lütfen güncellemek için sayfayı yenileyin."
     },

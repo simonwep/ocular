@@ -174,7 +174,8 @@
       "retryingPleaseWait": "Nouvelle tentative, veuillez patienter...",
       "retrySynchronization": "Réessayer la synchronisation",
       "noBackendAttached": "Aucun backend configuré, fonctionnement en mode démo. Les données ne seront pas sauvegardées.",
-      "newVersionAvailable": "Une nouvelle version est disponible!",
+      "newVersionAvailable": "Une nouvelle version d’Ocular est disponible.",
+      "goToDocumentation": "Consulter la documentation",
       "dismiss": "Fermer",
       "newVersionRequired": "Une nouvelle version est requise pour continuer à utiliser l’application. Veuillez actualiser la page pour mettre à jour."
     },

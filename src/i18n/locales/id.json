@@ -174,7 +174,8 @@
       "retryingPleaseWait": "Mencoba kembali, mohon tunggu...",
       "retrySynchronization": "Coba kembali sinkronisasi",
       "noBackendAttached": "Tidak ada backend yang dikonfigurasi, berjalan dalam mode demo. Data tidak akan disimpan.",
-      "newVersionAvailable": "Versi baru tersedia!",
+      "newVersionAvailable": "Versi baru Ocular tersedia.",
+      "goToDocumentation": "Buka dokumentasi",
       "dismiss": "Tutup",
       "newVersionRequired": "Versi baru diperlukan untuk terus menggunakan aplikasi. Silakan segarkan halaman untuk memperbarui."
     },

@@ -174,7 +174,8 @@
       "retryingPleaseWait": "再試行中です。しばらくお待ちください...",
       "retrySynchronization": "同期を再試行",
       "noBackendAttached": "バックエンドが設定されていません。デモモードで実行中です。データは保存されません。",
-      "newVersionAvailable": "新しいバージョンが利用可能です！",
+      "newVersionAvailable": "Ocular の新しいバージョンが利用可能です。",
+      "goToDocumentation": "ドキュメントを見る",
       "dismiss": "閉じる",
       "newVersionRequired": "アプリを引き続き使用するには新しいバージョンが必要です。ページを更新してアップデートしてください。"
     },

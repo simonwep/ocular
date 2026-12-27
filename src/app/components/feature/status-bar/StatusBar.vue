@@ -2,6 +2,17 @@
   <div v-if="status" :data-testid="status.testId" :class="[$style.statusBar, $style[status.color], classes]">
     <component :is="status.icon" size="16" />
     <h1 :class="$style.title">{{ status.title }}</h1>
+    <a
+      v-if="status.link"
+      :data-testid="`${status.testId}-link`"
+      :class="$style.button"
+      :href="status.link"
+      target="_blank"
+      rel="noopener noreferrer noopener"
+    >
+      <span>{{ t('feature.statusBar.goToDocumentation') }}</span>
+      <RiExternalLinkLine size="12" />
+    </a>
     <button
       v-if="status.button && status.action"
       :data-testid="`${status.testId}-action`"
@@ -16,7 +27,7 @@
 
 <script lang="ts" setup>
 import { useStorage } from '@store/storage/useStorage.ts';
-import { RiCloudOffFill, RiGlobalOffFill, RiLoader2Fill, RiRefreshFill } from '@remixicon/vue';
+import { RiCloudOffFill, RiExternalLinkLine, RiGlobalOffFill, RiLoader2Fill, RiRefreshFill } from '@remixicon/vue';
 import { useLocalStorage } from '@vueuse/core';
 import { useRegisterSW } from 'virtual:pwa-register/vue';
 import { computed } from 'vue';
@@ -28,6 +39,7 @@ type Status = {
   title: string;
   color: 'danger' | 'warning' | 'success' | 'primary';
   icon: Component;
+  link?: string;
   testId?: string;
   button?: string;
   action?: () => unknown;
@@ -38,10 +50,11 @@ const props = defineProps<{
 }>();
 
 const { t } = useI18n();
-const { status: storageStatus, user, retry: retrySync } = useStorage();
+const { status: storageStatus, version, user, retry: retrySync } = useStorage();
 const { needRefresh, updateServiceWorker } = useRegisterSW();
 
 const demoDismissed = useLocalStorage('status-bar/demo-version-dismissed', false);
+const dismissedVersion = useLocalStorage<string>('status-bar/version-dismissed', '');
 
 const classes = computed(() => props.class);
 
@@ -91,6 +104,22 @@ const status = computed((): Status | undefined => {
       title: t('feature.statusBar.newVersionAvailable'),
       button: t('navigation.update.updateApp'),
       action: () => updateServiceWorker(true)
+    };
+  }
+
+  if (
+    version.value &&
+    version.value.current.version !== version.value.latest.version &&
+    dismissedVersion.value !== version.value.latest.version
+  ) {
+    return {
+      color: 'success',
+      icon: RiRefreshFill,
+      testId: 'new-version-available',
+      title: t('feature.statusBar.newVersionAvailable'),
+      link: 'https://ocularbudget.org/installation/deploy.html?utm_source=ocular&utm_medium=app&utm_campaign=update-notification#updating-to-a-new-version',
+      button: t('feature.statusBar.dismiss'),
+      action: () => (dismissedVersion.value = version.value!.latest.version)
     };
   }
 
@@ -164,13 +193,15 @@ const status = computed((): Status | undefined => {
 
 .button {
   all: unset;
+  align-items: center;
   text-decoration: underline;
   cursor: pointer;
+  gap: 4px;
 }
 
 .title,
 .button {
-  display: inline;
+  display: inline-flex;
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-l);
 }
