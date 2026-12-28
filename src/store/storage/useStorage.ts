@@ -3,7 +3,7 @@ import { createBroadcastChannel } from '@utils/broadcast/broadcast.ts';
 import { createLogger } from '@utils/logger/logger.ts';
 import { createGlobalState, useLocalStorage, watchDebounced, watchImmediate } from '@vueuse/core';
 import { applyPatch } from 'rfc6902';
-import { computed, nextTick, reactive, readonly, ref, shallowReactive, shallowRef, watch } from 'vue';
+import { computed, reactive, readonly, ref, shallowReactive, shallowRef, watch } from 'vue';
 import type { GenesisJsonPatchOperation, GenesisUser } from '@store/genesis/genesis.sdk.ts';
 import type { MigratableState } from 'yuppee';
 
@@ -190,12 +190,13 @@ export const useStorage = createGlobalState(() => {
     // initial sync on log in
     watchImmediate([globalUser, initializing], async ([user, init]) => {
       if (!user || !init) return;
-      logger.info(`Initializing storage for user ${user.name}...`);
+      logger.info(`Initializing storage ${config.key} for user ${user.name}...`);
       pendingChanges.length = 0;
+      initializing.value = false;
 
       try {
         const { data, error } = await store.getDataByKey<P>(config.key);
-        if (user !== globalUser.value) return;
+        if (user.name !== globalUser.value?.name) return;
 
         if (error) {
           return logout();
@@ -211,10 +212,6 @@ export const useStorage = createGlobalState(() => {
       } catch {
         logout();
         pushFailed.value = true;
-      } finally {
-        if (user === globalUser.value || !globalUser.value) {
-          await nextTick(() => (initializing.value = false));
-        }
       }
     });
 
