@@ -135,18 +135,7 @@ func validateDataRequest(c *gin.Context) (*core.User, string, bool) {
 	} else if count := core.GetDataCountForUser(user.Name, key); count > core.Config.AppKeysPerUser {
 		c.JSON(http.StatusForbidden, gin.H{"error": "too many keys, limit is " + strconv.FormatInt(core.Config.AppKeysPerUser, 10)})
 		return nil, key, false
-	} else if size, err := getContentLength(c); err != nil || size > core.Config.AppDataMaxSize {
-		c.JSON(http.StatusRequestEntityTooLarge, gin.H{"error": "request entity too large, limit is " + strconv.FormatInt(core.Config.AppDataMaxSize, 10) + " kilobytes"})
-		return nil, key, false
 	}
 
 	return user, key, true
-}
-
-func getContentLength(c *gin.Context) (int64, error) {
-	if v := c.GetHeader("Content-Length"); v != "" {
-		return strconv.ParseInt(v, 10, 64)
-	}
-
-	return -1, nil
 }

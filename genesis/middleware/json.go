@@ -1,6 +1,8 @@
 package middleware
 
 import (
+	"bytes"
+	"errors"
 	"io"
 	"net/http"
 
@@ -20,25 +22,26 @@ func MinifyJson() gin.HandlerFunc {
 			bodyReader := c.Request.Body
 			defer bodyReader.Close()
 
-			minifyReader, minifyWriter := io.Pipe()
+			var minifiedBody bytes.Buffer
+			if err := m.Minify("application/json", &minifiedBody, bodyReader); err != nil {
+				var parseErr *parse.Error
+				var maxBytesErr *http.MaxBytesError
 
-			c.Request.Body = minifyReader
-			c.Request.ContentLength = -1
-			c.Request.Header.Set("Content-Length", "-1")
-
-			go func() {
-				defer minifyWriter.Close()
-
-				err := m.Minify("application/json", minifyWriter, bodyReader)
-
-				if _, ok := err.(*parse.Error); ok {
+				switch {
+				case errors.As(err, &parseErr):
 					c.AbortWithStatus(http.StatusBadRequest)
-				} else if _, ok = err.(*http.MaxBytesError); ok {
+				case errors.As(err, &maxBytesErr):
 					c.AbortWithStatus(http.StatusRequestEntityTooLarge)
-				} else if err != nil {
+				default:
 					c.AbortWithStatus(http.StatusInternalServerError)
 				}
-			}()
+
+				return
+			}
+
+			c.Request.Body = io.NopCloser(bytes.NewReader(minifiedBody.Bytes()))
+			c.Request.ContentLength = -1
+			c.Request.Header.Set("Content-Length", "-1")
 		}
 
 		c.Next()

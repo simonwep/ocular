@@ -17,14 +17,16 @@ type UnauthorizedBodyConfig struct {
 }
 
 type AuthorizedConfig struct {
-	Token   string
-	Handler func(*httptest.ResponseRecorder)
+	Token         string
+	ContentLength string
+	Handler       func(*httptest.ResponseRecorder)
 }
 
 type AuthorizedBodyConfig struct {
-	Body    string
-	Token   string
-	Handler func(*httptest.ResponseRecorder)
+	Body          string
+	Token         string
+	ContentLength string
+	Handler       func(*httptest.ResponseRecorder)
 }
 
 func tryRequest(url, method, body string, config AuthorizedConfig) {
@@ -34,7 +36,13 @@ func tryRequest(url, method, body string, config AuthorizedConfig) {
 	request, _ := http.NewRequest(method, url, strings.NewReader(body))
 
 	request.Header.Set("Content-Type", "application/json")
-	request.Header.Set("Content-Length", strconv.FormatInt(int64(len(body)), 10))
+
+	contentLength := config.ContentLength
+	if contentLength == "" {
+		contentLength = strconv.FormatInt(int64(len(body)), 10)
+	}
+
+	request.Header.Set("Content-Length", contentLength)
 	request.Header.Set("Cookie", config.Token)
 
 	router.ServeHTTP(response, request)
@@ -57,8 +65,9 @@ func tryUnauthorizedGet(url string, config UnauthorizedConfig) {
 
 func tryAuthorizedPost(url string, config AuthorizedBodyConfig) {
 	tryRequest(url, "POST", config.Body, AuthorizedConfig{
-		Token:   config.Token,
-		Handler: config.Handler,
+		Token:         config.Token,
+		ContentLength: config.ContentLength,
+		Handler:       config.Handler,
 	})
 }
 

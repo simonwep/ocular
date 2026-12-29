@@ -9,6 +9,7 @@ import (
 	"sync"
 	"testing"
 
+	"github.com/simonwep/genesis/core"
 	"github.com/stretchr/testify/assert"
 )
 
@@ -435,8 +436,9 @@ func TestDeleteData(t *testing.T) {
 
 func tryAuthorizedPatch(url string, config AuthorizedBodyConfig) {
 	tryRequest(url, "PATCH", config.Body, AuthorizedConfig{
-		Token:   config.Token,
-		Handler: config.Handler,
+		Token:         config.Token,
+		ContentLength: config.ContentLength,
+		Handler:       config.Handler,
 	})
 }
 
@@ -456,6 +458,20 @@ func TestTooBig(t *testing.T) {
 	tryAuthorizedPost("/data/bar", AuthorizedBodyConfig{
 		Body:  "[" + body2[:len(body2)-1] + "]",
 		Token: token,
+		Handler: func(response *httptest.ResponseRecorder) {
+			assert.Equal(t, http.StatusRequestEntityTooLarge, response.Code)
+		},
+	})
+}
+
+func TestTooBigWithUndersizedContentLength(t *testing.T) {
+	token := loginUser(t)
+	body := `{"payload":"` + strings.Repeat("x", int(core.Config.AppDataMaxSize)) + `"}`
+
+	tryAuthorizedPost("/data/oversized", AuthorizedBodyConfig{
+		Body:          body,
+		Token:         token,
+		ContentLength: "1",
 		Handler: func(response *httptest.ResponseRecorder) {
 			assert.Equal(t, http.StatusRequestEntityTooLarge, response.Code)
 		},
