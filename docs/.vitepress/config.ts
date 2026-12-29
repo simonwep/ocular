@@ -1,6 +1,8 @@
-import { changelogPlugin } from './plugins/changelog.ts';
+import { generateChangelog } from './utils/generateChangelog.ts';
 import { defineConfig } from 'vitepress';
 import llmstxt from 'vitepress-plugin-llms';
+
+await generateChangelog(new URL('../installation/changelog.md', import.meta.url));
 
 const siteUrl = `https://ocularbudget.org/`;
 const demoUrl = `${siteUrl}demo/index.html#demo`;
@@ -39,9 +41,7 @@ export default defineConfig({
     plugins: [
       // VitePress 1 uses Vite 5 types; this plugin resolves Vite 8 types from the app.
       // @ts-expect-error Plugin hooks are compatible at runtime despite the duplicate Vite types.
-      llmstxt({ domain: 'https://ocularbudget.org' }),
-      // @ts-expect-error Plugin hooks are compatible at runtime despite the duplicate Vite types.
-      changelogPlugin()
+      llmstxt({ domain: 'https://ocularbudget.org' })
     ]
   },
   transformPageData: ({ relativePath, title, description, frontmatter }) => {

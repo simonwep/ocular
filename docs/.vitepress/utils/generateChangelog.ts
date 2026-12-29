@@ -1,7 +1,5 @@
 import { execSync } from 'node:child_process';
 import { writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
-import type { PluginOption } from 'vite';
 
 type Commit = {
   hash: string;
@@ -128,20 +126,15 @@ const changelog = releases
   })
   .join('\n');
 
-export const changelogPlugin = (): PluginOption => ({
-  name: 'changelog-plugin',
-  configResolved: async (config) => {
-    const changelogPath = join(config.root, 'installation', 'changelog.md');
-    await writeFile(
-      changelogPath,
-      [
-        h(1, 'Changelog'),
-        text([
-          'The following changelog is automatically generated from the git commit history.',
-          'For information regarding migrating from one version to another, please refer to the [migration guide](migrating-v1-to-v2.html).'
-        ]),
-        changelog
-      ].join('\n\n')
-    );
-  }
-});
+export const generateChangelog = (path: URL) =>
+  writeFile(
+    path,
+    [
+      h(1, 'Changelog'),
+      text([
+        'The following changelog is automatically generated from the git commit history.',
+        'For information regarding migrating from one version to another, please refer to the [migration guide](migrating-v1-to-v2.html).'
+      ]),
+      changelog
+    ].join('\n\n')
+  );
