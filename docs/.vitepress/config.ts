@@ -1,3 +1,4 @@
+import { changelogPlugin } from './plugins/changelog.ts';
 import { defineConfig } from 'vitepress';
 import llmstxt from 'vitepress-plugin-llms';
 
@@ -25,6 +26,7 @@ const installation = [
   { text: 'Backup and Restore', link: '/installation/backup-and-restore.html' },
   { text: 'Migrating from v1 to v2', link: '/installation/migrating-v1-to-v2.html' },
   { text: 'Managed Deployment', link: '/installation/managed.html' },
+  { text: 'Changelog', link: '/installation/changelog.html' },
   { text: 'FAQs', link: '/installation/faq.html' }
 ];
 
@@ -37,7 +39,9 @@ export default defineConfig({
     plugins: [
       // VitePress 1 uses Vite 5 types; this plugin resolves Vite 8 types from the app.
       // @ts-expect-error Plugin hooks are compatible at runtime despite the duplicate Vite types.
-      llmstxt({ domain: 'https://ocularbudget.org' })
+      llmstxt({ domain: 'https://ocularbudget.org' }),
+      // @ts-expect-error Plugin hooks are compatible at runtime despite the duplicate Vite types.
+      changelogPlugin()
     ]
   },
   transformPageData: ({ relativePath, title, description, frontmatter }) => {
@@ -107,7 +111,6 @@ export default defineConfig({
       { text: 'Home', link: '/' },
       { text: 'Installation', items: installation, activeMatch: '^/installation/' },
       { text: 'Showcase', items: showcase, activeMatch: '^/showcase/' },
-      { text: 'Setup', link: '/installation/deploy.html' },
       { text: 'Live Demo', link: demoUrl }
     ],
     sidebar: [

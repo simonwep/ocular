@@ -1,2 +1,6 @@
+# Vitepress files
 .vitepress/dist
 .vitepress/cache
+
+# Auto generated files
+installation/changelog.md
