@@ -116,6 +116,33 @@ test('Add a new user as admin and remove it', async ({ page }) => {
   await expect(page.getByTestId('login-invalid-credentials')).toBeVisible();
 });
 
+test('Allow admins to change another user password', async ({ page }) => {
+  await createNewUserAndLogin(page, true);
+  const target = await createNewUser();
+  const newPassword = randomUUID();
+
+  await page.getByTestId('admin-settings').click();
+  await page.getByTestId('manage-user').click();
+  await page.getByTestId(`change-password-${target.name}`).click();
+  await page.getByTestId('user-password').fill(newPassword);
+  await page.getByTestId('save-user-password').click();
+  await expect(page.getByTestId('user-password')).toBeHidden();
+
+  await page.getByTestId('navigation-cloud').click();
+  await expect(page.getByTestId('navigation-cloud')).toHaveAttribute('data-status', 'idle');
+
+  await page.getByTestId('navigation-cloud').click();
+  await page.getByTestId('username').fill(target.name);
+  await page.getByTestId('password').fill(target.password);
+  await page.getByTestId('password').press('Enter');
+  await expect(page.getByTestId('login-invalid-credentials')).toBeVisible();
+
+  await page.getByTestId('password').fill(newPassword);
+  await page.getByTestId('password').press('Enter');
+  await expect(page.getByTestId('navigation-cloud')).toHaveAttribute('data-status', 'authenticated');
+  await expect(page.getByTestId('admin-settings')).toBeHidden();
+});
+
 test('Allow retry on network error', async ({ page }) => {
   await createNewUserAndLogin(page);
 

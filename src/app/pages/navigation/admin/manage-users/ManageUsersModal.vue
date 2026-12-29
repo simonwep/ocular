@@ -6,6 +6,13 @@
 
         <div :class="$style.actions">
           <Button
+            :testId="`change-password-${usr.name}`"
+            :tooltip="t('navigation.tools.changePassword.change')"
+            textual
+            :icon="RiKey2Line"
+            @click="changePassword(usr)"
+          />
+          <Button
             :color="usr.admin ? 'success' : 'dimmed'"
             :testId="`toggle-admin-${usr.name}`"
             textual
@@ -30,13 +37,14 @@
 import Button from '@components/base/button/Button.vue';
 import Dialog from '@components/base/dialog/Dialog.vue';
 import { useStorage } from '@store/storage/useStorage.ts';
-import { RiCloseCircleLine, RiShieldUserLine } from '@remixicon/vue';
+import { RiCloseCircleLine, RiKey2Line, RiShieldUserLine } from '@remixicon/vue';
 import { ref, toRef, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import type { GenesisUser } from '@store/genesis/genesis.sdk.ts';
 
 const emit = defineEmits<{
   close: [];
+  changePassword: [username: string];
 }>();
 
 const props = defineProps<{
@@ -49,7 +57,7 @@ const { user, getAllUsers, updateUser, deleteUser } = useStorage();
 const users = ref<GenesisUser[]>([]);
 
 const toggleAdmin = async (user: GenesisUser, admin: boolean) => {
-  await updateUser(user.name, { ...user, admin });
+  await updateUser(user.name, { admin });
   await fetchUsers();
 };
 
@@ -59,6 +67,8 @@ const removeUser = async (user: GenesisUser) => {
     await fetchUsers();
   }
 };
+
+const changePassword = (user: GenesisUser) => emit('changePassword', user.name);
 
 const fetchUsers = async () => (users.value = (await getAllUsers()).data ?? []);
 

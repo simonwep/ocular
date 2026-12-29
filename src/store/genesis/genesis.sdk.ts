@@ -57,7 +57,7 @@ export type GenesisCreateUserBody = GenesisUser & { password: string };
 
 export type GenesisUpdateUserError = GenesisBaseError;
 export type GenesisUpdateUserResponse = GenesisResponse<undefined, GenesisUpdateUserError>;
-export type GenesisUpdateUserBody = GenesisUser;
+export type GenesisUpdateUserBody = Partial<Pick<GenesisUser, 'admin'>> & { password?: string };
 
 export type GenesisDeleteUserError = GenesisBaseError;
 export type GenesisDeleteUserResponse = GenesisResponse<undefined, GenesisDeleteUserError>;
