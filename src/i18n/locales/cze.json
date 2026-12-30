@@ -174,7 +174,8 @@
       "retryingPleaseWait": "Znovu se pokoušíme, čekejte prosím...",
       "retrySynchronization": "Znovu synchronizovat",
       "noBackendAttached": "Nebyl nakonfigurován backend, aplikace běží v demo režimu. Data nebudou uložena.",
-      "newVersionAvailable": "Nová verze je k dispozici!",
+      "newVersionAvailable": "Je dostupná nová verze Ocularu.",
+      "goToDocumentation": "Přejít na dokumentaci",
       "dismiss": "Zavřít",
       "newVersionRequired": "Je vyžadována nová verze pro další používání aplikace. Obnovte prosím stránku, abyste ji aktualizovali."
     },

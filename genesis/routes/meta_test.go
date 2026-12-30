@@ -11,23 +11,41 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-type versionResponse struct {
-	Version   string `json:"version"`
-	Commit    string `json:"commit"`
-	BuildDate string `json:"buildDate"`
-}
-
 func TestVersion(t *testing.T) {
+	oldLatestVersion := latestVersion
+	latest := releaseVersion{Version: "v2.0.0", ReleaseDate: "2025-01-01T00:00:00Z"}
+	latestVersion = func() (releaseVersion, error) { return latest, nil }
+	t.Cleanup(func() { latestVersion = oldLatestVersion })
+
 	response := httptest.NewRecorder()
 	request := httptest.NewRequest(http.MethodGet, "/meta/version", nil)
 
 	SetupRoutes().ServeHTTP(response, request)
-
 	assert.Equal(t, http.StatusOK, response.Code)
 
-	var body versionResponse
+	var body metaVersions
 	require.NoError(t, json.NewDecoder(response.Body).Decode(&body))
-	assert.Equal(t, core.Config.AppBuildVersion, body.Version)
-	assert.Equal(t, core.Config.AppBuildCommit, body.Commit)
-	assert.Equal(t, core.Config.AppBuildDate, body.BuildDate)
+	assert.Equal(t, metaVersions{
+		Current: releaseVersion{Version: core.Config.AppBuildVersion, ReleaseDate: core.Config.AppBuildDate},
+		Latest:  latest,
+	}, body)
+}
+
+func TestFetchLatestVersion(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == "/repos/simonwep/ocular/releases/latest" {
+			_, _ = w.Write([]byte(`{"tag_name":"v2.0.0","published_at":"2025-01-01T00:00:00Z"}`))
+		} else {
+			http.NotFound(w, r)
+		}
+	}))
+	defer server.Close()
+
+	latest, err := fetchLatestVersion(
+		server.Client(),
+		server.URL+"/repos/simonwep/ocular/releases/latest",
+	)
+
+	require.NoError(t, err)
+	assert.Equal(t, releaseVersion{Version: "v2.0.0", ReleaseDate: "2025-01-01T00:00:00Z"}, latest)
 }

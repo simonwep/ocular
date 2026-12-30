@@ -174,7 +174,8 @@
       "retryingPleaseWait": "Újra próbálkozás, kérjük várjon...",
       "retrySynchronization": "Szinkronizálás újra",
       "noBackendAttached": "Nincs backend konfigurálva, demó módban fut. Az adatok nem lesznek mentve.",
-      "newVersionAvailable": "A legújabb verzió elérhető!",
+      "newVersionAvailable": "Új Ocular-verzió érhető el.",
+      "goToDocumentation": "Ugrás a dokumentációhoz",
       "dismiss": "Elutasítás",
       "newVersionRequired": "Az alkalmazás további használatához új verzió szükséges. Kérjük, frissítse az oldalt a frissítéshez."
     },

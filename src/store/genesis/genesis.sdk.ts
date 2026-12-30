@@ -4,6 +4,12 @@ export type GenesisBaseError = { message: string; status: number };
 export type GenesisResponse<TData, TErr extends GenesisBaseError = GenesisBaseError> =
   { error: TErr; data?: undefined } | { error?: undefined; data: TData };
 
+// Metadata
+export type GenesisReleaseVersion = { version: string; release_date: string };
+export type GenesisVersion = { current: GenesisReleaseVersion; latest: GenesisReleaseVersion };
+export type GenesisVersionError = GenesisBaseError;
+export type GenesisVersionResponse = GenesisResponse<GenesisVersion, GenesisVersionError>;
+
 // Classes
 export type GenesisUser = { name: string; admin: boolean };
 
@@ -107,6 +113,9 @@ export const createClient = (opt: GenesisStoreOptions) => {
     }
   };
 
+  const getVersion = async (): Promise<GenesisVersionResponse> =>
+    await request<GenesisVersion, GenesisVersionError>(`${opt.baseUrl}/meta/version`);
+
   const login = async (body?: GenesisLoginBody): Promise<GenesisLoginResponse> =>
     await request<GenesisUser, GenesisLoginError>(`${opt.baseUrl}/login`, {
       method: 'POST',
@@ -184,6 +193,7 @@ export const createClient = (opt: GenesisStoreOptions) => {
     getAllUsers,
     createUser,
     updateUser,
-    deleteUser
+    deleteUser,
+    getVersion
   };
 };
