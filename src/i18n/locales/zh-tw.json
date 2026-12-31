@@ -1,0 +1,364 @@
+{
+  "navigation": {
+    "tools": {
+      "tools": "工具",
+      "changePassword": {
+        "change": "變更密碼",
+        "current": "目前密碼",
+        "new": "新密碼",
+        "invalid": "目前密碼不正確。",
+        "unknownError": "發生錯誤，請稍後再試。"
+      },
+      "copyPaste": {
+        "copyPasteData": "複製 / 貼上資料",
+        "copyPasteDataFromOneYearToAnother": "將資料從一年複製 / 貼上到另一年",
+        "fromYear": "來源年份",
+        "copyTheseGroupsFromIncome": "從收入複製這些群組",
+        "andTheseGroupsFromExpenses": "以及從支出複製這些群組",
+        "nothingToAddAnymore": "沒有可再新增的項目...",
+        "toYear": "目標年份",
+        "includeValues": "包含數值",
+        "transferData": "轉移資料"
+      },
+      "demo": {
+        "loadDemoData": "載入示範資料",
+        "overwriteExistingData": "已有資料，是否要覆寫？"
+      },
+      "deleteYear": {
+        "delete": "移除 {year}",
+        "confirm": "確定要移除 {year} 嗎？"
+      },
+      "export": {
+        "export": "匯出為 json 檔案"
+      },
+      "import": {
+        "import": "匯入資料",
+        "what": {
+          "google": "Google 試算表年度預算檔案",
+          "ocular": "先前匯出的檔案",
+          "title": "您想匯入什麼？"
+        },
+        "ocular": {
+          "pickFile": "選擇要匯入的 .json 檔案",
+          "import": "匯入 ocular 資料"
+        },
+        "google": {
+          "import": "匯入 Google 資料",
+          "expenses": "Expenses.csv",
+          "income": "Income.csv"
+        }
+      },
+      "privacyMode": {
+        "disable": "切換至公開模式",
+        "enable": "切換至隱私模式"
+      }
+    },
+    "info": {
+      "about": "關於 Ocular",
+      "github": "在 {link} 查看這個專案，也歡迎{donation}支持它繼續運作！",
+      "madeWithLove": "由 Simon 用 ❤️ 製作",
+      "meta": "{version} / {date} / {sha}",
+      "donation": "捐款"
+    },
+    "theme": {
+      "change": "變更色彩主題"
+    },
+    "year": {
+      "change": "切換至其他年份"
+    },
+    "auth": {
+      "welcomeBack": "歡迎回來！",
+      "signIn": "登入",
+      "username": "使用者名稱",
+      "password": "密碼",
+      "loginNotAvailable": "無法登入，後端未設定。",
+      "loginNotAvailableDueToHttp": "若透過 HTTP 存取此頁面，登入可能無法運作。請確認在 .env 檔案中將 GENESIS_JWT_COOKIE_ALLOW_HTTP 設為 true，或者更好的做法是使用 HTTPS 存取應用程式。",
+      "incorrectUsernameOrPassword": "登入失敗，使用者名稱和/或密碼不正確。",
+      "tooManyFailedAttempts": "登入失敗次數過多，請在 {duration} 後再試。",
+      "sessionExpired": "工作階段已過期，請以 {user} 重新登入以同步您的變更。"
+    },
+    "admin": {
+      "settings": "管理員設定",
+      "createUser": "建立使用者",
+      "username": "使用者名稱",
+      "password": "密碼",
+      "admin": "管理員",
+      "conflict": "已有同名使用者。",
+      "error": "發生錯誤，請稍後再試。",
+      "deleteUserConfirmation": "確定要刪除此使用者嗎？",
+      "manageUsers": "管理使用者",
+      "noUsersFound": "找不到使用者..."
+    },
+    "settings": {
+      "settings": "設定",
+      "language": "語言",
+      "currency": "貨幣",
+      "firstMonthOfYear": "一年的第一個月",
+      "carryOverNetSavings": "結轉淨儲蓄",
+      "carryOverNetSavingsInfo": "啟用後，前一年的淨儲蓄將結轉至下一年。",
+      "showAnimationsAndTransitions": "顯示動畫與轉場效果",
+      "switchNumberSeparators": "交換分隔符號（{old} ↔ {new}）",
+      "showMinimumFractionDigits": "一律顯示兩位小數（{old} ↔ {new}）"
+    },
+    "update": {
+      "updateApp": "更新應用程式"
+    }
+  },
+  "page": {
+    "income": {
+      "title": "收入",
+      "incomeFor": "{year} 年收入"
+    },
+    "expenses": {
+      "title": "支出",
+      "expensesFor": "{year} 年支出"
+    },
+    "dashboard": {
+      "income": "收入",
+      "expenses": "支出",
+      "endingBalance": "期末餘額",
+      "budgetFor": "{year} 年年度預算",
+      "summary": {
+        "title": "表格",
+        "netSavings": "淨儲蓄"
+      },
+      "overview": {
+        "title": "圖表",
+        "remainingBalance": "截至 {year} 年的剩餘餘額",
+        "yearInThePast": "該年份已過去",
+        "yearInTheFuture": "該年份在未來",
+        "yearEnding": "今年即將結束...",
+        "downloadAsPNG": "下載為 PNG",
+        "downloadAsSVG": "下載為 SVG",
+        "jumpToIncome": "跳至 {year} 年收入",
+        "jumpToExpenses": "跳至 {year} 年支出",
+        "lastYear": "去年",
+        "surplus": "盈餘",
+        "deficit": "赤字",
+        "downloadChart": "下載圖表",
+        "toggleBetweenAveragesAndTotals": "切換每月平均 / 總計",
+        "toggleChartType": "切換圖表類型",
+        "togglePercentages": "切換百分比 / 絕對值"
+      },
+      "allTime": {
+        "title": "儀表板",
+        "incomeTrend": "收入趨勢",
+        "allTimeFromTo": "{from} 至 {to} 的所有時間",
+        "expensesTrend": "支出趨勢",
+        "yoyIncomeGrowth": "收入年增率",
+        "yoyExpenseGrowth": "支出年增率",
+        "allTimeIncome": "歷年收入",
+        "allTimeExpenses": "歷年支出",
+        "allTimeSavings": "歷年儲蓄"
+      },
+      "compare": {
+        "title": "比較年份",
+        "compareThisYear": "將今年",
+        "againstThisYear": "與今年比較",
+        "minimumTwoYearsRequired": "至少需要兩年的資料才能比較。",
+        "upComparedTo": "「{name}」較 {year} 年上升 {percent}（+{absolute}）",
+        "downComparedTo": "「{name}」較 {year} 年下降 {percent}（-{absolute}）",
+        "sameAs": "「{name}」與 {year} 年相同（{absolute}）",
+        "toggleControls": "切換控制項",
+        "comparingYearWithYear": "比較 {a} 與 {b}"
+      }
+    }
+  },
+  "feature": {
+    "budgetGroup": {
+      "budgetGroupsHidden": "沒有可隱藏的預算群組。 | 已隱藏 1 個預算群組。 | 已隱藏 {count} 個預算群組。",
+      "newBudget": "新增預算"
+    },
+    "statusBar": {
+      "synchronizationFailedDueToNetworkError": "同步失敗，發生網路錯誤！",
+      "retryingPleaseWait": "正在重試，請稍候...",
+      "retrySynchronization": "重試同步",
+      "noBackendAttached": "未設定後端，正在示範模式下執行。資料不會儲存。",
+      "newVersionAvailable": "有新版本可用！",
+      "dismiss": "關閉",
+      "newVersionRequired": "需要新版本才能繼續使用此應用程式。請重新整理頁面以更新。"
+    },
+    "budgetPane": {
+      "addGroup": "新增群組",
+      "newGroup": "新群組",
+      "append": "將「{from}」移至「{to}」之後",
+      "average": "平均",
+      "move": "移動「{from}」",
+      "moveInto": "將「{from}」移入「{to}」",
+      "prepend": "將「{from}」移至「{to}」之前",
+      "fillRow": "填滿整列",
+      "fillRowToRight": "向右填滿",
+      "total": "總計",
+      "totals": "總計",
+      "groupName": "群組名稱（{name}）",
+      "budgetName": "預算名稱（{name}"
+    },
+    "chartPlaceholder": {
+      "placeholder": "先填寫收入 / 支出分頁吧！:)"
+    },
+    "printButton": {
+      "printAsPdf": "列印為 PDF"
+    },
+    "templates": {
+      "demo": {
+        "expenses": {
+          "children": "子女",
+          "debt": "債務",
+          "education": "教育",
+          "entertainment": "娛樂",
+          "everyday": "日常",
+          "gifts": "禮物",
+          "healthMedical": "健康 / 醫療",
+          "home": "居家",
+          "insurance": "保險",
+          "transportation": "交通",
+          "travel": "旅遊",
+          "utilities": "公用事業"
+        },
+        "budgets": {
+          "activities": "活動",
+          "medical": "醫療",
+          "childcare": "托育",
+          "school": "學校",
+          "other": "其他",
+          "studentLoans": "學生貸款",
+          "musicLessons": "音樂課程",
+          "concertsShows": "音樂會/表演",
+          "music": "音樂",
+          "theatrePlays": "劇場/戲劇",
+          "groceries": "雜貨",
+          "restaurants": "餐廳",
+          "personalSupplies": "個人用品",
+          "subscriptions": "訂閱",
+          "gifts": "禮物",
+          "donationsCharity": "捐款（慈善）",
+          "doctorsDentalVision": "醫師/牙科/視力",
+          "rentMortgage": "租金/房貸",
+          "propertyTaxes": "財產稅",
+          "car": "汽車",
+          "health": "健康",
+          "fuel": "燃料",
+          "supplies": "用品",
+          "airfare": "機票",
+          "hotels": "飯店",
+          "phone": "電話",
+          "internet": "網路",
+          "electricity": "電力",
+          "gas": "瓦斯",
+          "water": "水費"
+        },
+        "income": {
+          "wages": "薪資",
+          "paySlip": "薪資單",
+          "bonus": "獎金",
+          "other": "其他",
+          "interestIncome": "利息收入",
+          "dividends": "股利"
+        }
+      },
+      "base": {
+        "group": {
+          "children": "子女",
+          "debt": "債務",
+          "education": "教育",
+          "entertainment": "娛樂",
+          "everyday": "日常",
+          "gifts": "禮物",
+          "healthMedical": "健康 / 醫療",
+          "home": "居家",
+          "insurance": "保險",
+          "pets": "寵物",
+          "technology": "科技",
+          "transportation": "交通",
+          "travel": "旅遊",
+          "utilities": "公用事業",
+          "other": "其他",
+          "wages": "薪資"
+        },
+        "category": {
+          "activities": "活動",
+          "medical": "醫療",
+          "childcare": "托育",
+          "clothing": "衣物",
+          "school": "學校",
+          "toys": "玩具",
+          "other": "其他",
+          "creditCards": "信用卡",
+          "studentLoans": "學生貸款",
+          "otherLoans": "其他貸款",
+          "taxes": "稅款",
+          "tuition": "學費",
+          "books": "書籍",
+          "musicLessons": "音樂課程",
+          "concertsShows": "音樂會/表演",
+          "games": "遊戲",
+          "hobbies": "嗜好",
+          "films": "電影",
+          "music": "音樂",
+          "outdoorActivities": "戶外活動",
+          "photography": "攝影",
+          "sport": "運動",
+          "theatrePlays": "劇場/戲劇",
+          "tv": "電視",
+          "groceries": "雜貨",
+          "restaurants": "餐廳",
+          "personalSupplies": "個人用品",
+          "clothes": "衣服",
+          "laundryDryCleaning": "洗衣/乾洗",
+          "hairBeauty": "美髮/美容",
+          "subscriptions": "訂閱",
+          "gifts": "禮物",
+          "donationsCharity": "捐款（慈善）",
+          "doctorsDentalVision": "醫師/牙科/視力",
+          "specialistCare": "專科醫療",
+          "pharmacy": "藥局",
+          "emergency": "緊急醫療",
+          "rentMortgage": "租金/房貸",
+          "propertyTaxes": "財產稅",
+          "furnishings": "家具",
+          "lawnGarden": "草坪/花園",
+          "supplies": "用品",
+          "maintenance": "維護",
+          "improvements": "改善工程",
+          "moving": "搬家",
+          "car": "汽車",
+          "health": "健康",
+          "homeInsurance": "居家",
+          "life": "人壽",
+          "food": "食物",
+          "vetMedical": "獸醫/醫療",
+          "domainsAndHosting": "網域與主機代管",
+          "onlineServices": "線上服務",
+          "hardware": "硬體",
+          "software": "軟體",
+          "fuel": "燃料",
+          "carPayments": "汽車貸款",
+          "repairs": "維修",
+          "registrationLicense": "登記/牌照",
+          "publicTransit": "大眾運輸",
+          "airfare": "機票",
+          "hotels": "飯店",
+          "transportation": "交通",
+          "phone": "電話",
+          "internet": "網路",
+          "electricity": "電力",
+          "heatGas": "暖氣/瓦斯",
+          "water": "水費",
+          "category1": "[類別 1]",
+          "category2": "[類別 2]",
+          "paySlip": "薪資單",
+          "tips": "小費",
+          "bonus": "獎金",
+          "commission": "佣金",
+          "transferFromSavings": "從儲蓄轉入",
+          "interestIncome": "利息收入",
+          "dividends": "股利",
+          "refunds": "退款"
+        }
+      }
+    },
+    "undoButton": {
+      "undo": "復原上一個動作"
+    }
+  }
+}
