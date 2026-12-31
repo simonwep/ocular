@@ -12,6 +12,7 @@ import pl from './locales/pl.json?url';
 import ptbr from './locales/pt-br.json?url';
 import ru from './locales/ru.json?url';
 import tr from './locales/tr.json?url';
+import zhtw from './locales/zh-tw.json?url';
 
 import { createI18n } from 'vue-i18n';
 import type { IntlNumberFormat } from 'vue-i18n';
@@ -32,7 +33,8 @@ const localeUrls = {
   id,
   ja,
   'pt-br': ptbr,
-  ar
+  ar,
+  'zh-tw': zhtw
 };
 
 export const availableLocales = Object.keys(localeUrls);
