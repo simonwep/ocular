@@ -124,7 +124,7 @@
       },
       "overview": {
         "title": "Grafici",
-        "remainingBalance": "Saldo residuo fino al {anno}",
+        "remainingBalance": "Saldo residuo fino al {year}",
         "yearInThePast": "Anno precedente",
         "yearInTheFuture": "Anno successivo",
         "yearEnding": "Quest'anno finirà ...",
